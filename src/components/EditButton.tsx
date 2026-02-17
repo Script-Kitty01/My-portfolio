@@ -11,7 +11,7 @@ import { useIsMounted } from '@hooks/useIsMounted';
 import { Icon } from '@iconify/react';
 import type { EditorConfig } from '@lib/config/types';
 import { cn } from '@lib/utils';
-import { useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 interface EditButtonProps {
