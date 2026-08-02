@@ -20,8 +20,7 @@ interface Props {
   };
   /** Robots directive for dynamic or otherwise non-indexable pages. */
   robots?: string;
-  /** Alternate RSS feeds. Omit to keep the site's default RSS link. */
-  rssFeeds?: Array<{ href: string; title: string }>;
+
   /** Disable locale hreflang links for a canonical route that is not duplicated per locale. */
   includeLocaleAlternates?: boolean;
 }
@@ -62,7 +61,6 @@ import {
   getLocaleFromUrl,
   isI18nEnabled,
   localeList,
-  localizedPath,
   stripLocaleFromPath,
 } from '@/i18n';
 
@@ -77,7 +75,7 @@ const {
   keywords: keywordsOverride,
   openGraph: openGraphOverride,
   robots,
-  rssFeeds: rssFeedsOverride,
+
   includeLocaleAlternates = true,
 } = Astro.props;
 
@@ -95,13 +93,6 @@ const defaultOgImage = getOgImageUrl(post?.data.cover, Astro.site);
 const resolveAbsoluteUrl = (value: string | undefined) => (value ? new URL(value, Astro.site).href : undefined);
 const ogImage = resolveAbsoluteUrl(openGraphOverride?.image) ?? defaultOgImage;
 
-// Pre-compute i18n URLs for <head> links
-const rssFeeds = rssFeedsOverride ?? [
-  {
-    href: new URL(localizedPath('/rss.xml', locale), Astro.site).href,
-    title: siteConfig.title,
-  },
-];
 const hreflangLinks = localeList.map((loc) => ({
   lang: getHtmlLang(loc),
   href: new URL(getAlternateUrl(Astro.url.pathname, loc), Astro.site).href,
@@ -171,9 +162,7 @@ const keywords = keywordsOverride || siteConfig.keywords || [siteConfig.title];
     <meta name="keywords" content={keywords.join(', ')} />
     {robots && <meta name="robots" content={robots} />}
 
-    {rssFeeds.map((feed) => (
-      <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href} />
-    ))}
+
     {/* hreflang alternate links for SEO — only output when multiple locales are configured */}
     {includeLocaleAlternates && isI18nEnabled && hreflangLinks.map(({ lang, href }) => (
       <link rel="alternate" hreflang={lang} href={href} />

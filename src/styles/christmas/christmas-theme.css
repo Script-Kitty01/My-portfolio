@@ -21,23 +21,23 @@
   --gradient-button: linear-gradient(-225deg, #c62828 0%, #2e7d32 100%);
 }
 
-/* 深色模式圣诞配色 */
+/* Cherry pink mode christmas */
 .christmas.dark {
-  --primary: 0 65% 55%;
+  --primary: 340 82% 58%;
   --primary-foreground: 0 0% 100%;
 
-  /* 深色模式圣诞专用颜色 */
-  --christmas-red: 0 65% 55%;
-  --christmas-green: 150 55% 50%;
-  --christmas-gold: 43 70% 60%;
+  /* Cherry pink christmas colors */
+  --christmas-red: 340 82% 58%;
+  --christmas-green: 340 50% 55%;
+  --christmas-gold: 340 70% 65%;
 
-  /* 深色模式渐变背景 */
-  --gradient-bg-start: #1a1512;
-  --gradient-bg-end: #0d1a0d;
-  --gradient-header: linear-gradient(-225deg, #1a2e1c 0%, #2e1a1c 100%);
+  /* Cherry pink gradient backgrounds */
+  --gradient-bg-start: #fff0f3;
+  --gradient-bg-end: #ffe0ec;
+  --gradient-header: linear-gradient(-225deg, #ffe0ec 0%, #ffd6e8 100%);
 
-  /* 深色模式按钮渐变 */
-  --gradient-button: linear-gradient(-225deg, #ef5350 0%, #66bb6a 100%);
+  /* Cherry pink button gradient */
+  --gradient-button: linear-gradient(-225deg, #ff6b9d 0%, #e91e63 100%);
 }
 
 /* 圣诞工具类 */

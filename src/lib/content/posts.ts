@@ -22,11 +22,19 @@ const readingTimeCache = new WeakMap<CollectionEntry<'blog'>, { words: number; t
  * Get reading-time stats for a post, cached per object identity.
  * Ensures each post's body is parsed at most once across transforms, Cover, and stats.
  */
-export function getPostReadingTime(post: CollectionEntry<'blog'>): { words: number; text: string; minutes: number } {
+export function getPostReadingTime(post: CollectionEntry<'blog'>): {
+  words: number;
+  text: string;
+  minutes: number;
+} {
   let cached = readingTimeCache.get(post);
   if (!cached) {
     const result = readingTime(post.body ?? '');
-    cached = { words: result.words, text: result.text, minutes: result.minutes };
+    cached = {
+      words: result.words,
+      text: result.text,
+      minutes: result.minutes,
+    };
     readingTimeCache.set(post, cached);
   }
   return cached;
@@ -164,28 +172,17 @@ export async function getPostCount(locale?: string) {
 export async function getPostsByCategory(categoryName: string, locale?: string): Promise<BlogPost[]> {
   return memoize('postsByCat', `${categoryName}:${locale ?? '__all__'}`, async () => {
     const posts = await getSortedPosts(locale);
-    return posts.filter((post) => {
-      const { categories } = post.data;
-      if (!categories?.length) return false;
-
-      const firstCategory = categories[0];
-      // 处理两种分类格式
-      if (Array.isArray(firstCategory)) {
-        // ['笔记', '算法']
-        return firstCategory.includes(categoryName);
-      } else if (typeof firstCategory === 'string') {
-        // '工具'
-        return firstCategory === categoryName;
-      }
-      return false;
-    });
+    return posts.filter((post) => isPostInCategory(post, categoryName));
   });
 }
 
 /**
  * Get the last (deepest) category of a post
  */
-export function getPostLastCategory(post: BlogPost): { link: string; name: string } {
+export function getPostLastCategory(post: BlogPost): {
+  link: string;
+  name: string;
+} {
   const { categories } = post.data;
   if (!categories?.length) return { link: '', name: '' };
 
@@ -288,11 +285,15 @@ function isPostInCategory(post: BlogPost, categoryName: string): boolean {
   const { categories } = post.data;
   if (!categories?.length) return false;
 
-  const firstCategory = categories[0];
-  if (Array.isArray(firstCategory)) {
-    return firstCategory.includes(categoryName);
-  } else if (typeof firstCategory === 'string') {
-    return firstCategory === categoryName;
+  // Check ALL category entries, not just the first one
+  for (const cat of categories) {
+    if (Array.isArray(cat)) {
+      // Nested format: ['笔记', '算法']
+      if (cat.includes(categoryName)) return true;
+    } else if (typeof cat === 'string') {
+      // Flat format: '工具'
+      if (cat === categoryName) return true;
+    }
   }
   return false;
 }
@@ -418,7 +419,7 @@ export async function getHomePagePosts(locale?: string): Promise<{
 
   // 单次遍历所有文章
   for (const post of allPosts) {
-    // 检查是否属于任何 featured 系列
+    // 检查是否属于任何 featured 系列（用于高亮追踪）
     const isFeatured = categoryNames.some((catName) => isPostInCategory(post, catName));
 
     if (isFeatured) {
@@ -431,10 +432,9 @@ export async function getHomePagePosts(locale?: string): Promise<{
           break;
         }
       }
-      // 跳过所有 featured 系列文章，不加入普通列表
-      continue;
     }
 
+    // Include all posts in sticky/regular (don't skip featured series posts)
     if (post.data?.sticky) {
       stickyPosts.push(post);
     } else {
@@ -451,5 +451,16 @@ export async function getHomePagePosts(locale?: string): Promise<{
     }
   }
 
-  return { highlightedPosts, stickyPosts, regularPosts };
+  // Deduplicate: remove highlighted posts from stickyPosts and regularPosts,
+  // and sticky posts from regularPosts
+  const highlightedIds = new Set(highlightedPosts.map((p) => p.id));
+  const dedupedStickyPosts = stickyPosts.filter((p) => !highlightedIds.has(p.id));
+  const stickyIds = new Set(dedupedStickyPosts.map((p) => p.id));
+  const dedupedRegularPosts = regularPosts.filter((p) => !highlightedIds.has(p.id) && !stickyIds.has(p.id));
+
+  return {
+    highlightedPosts,
+    stickyPosts: dedupedStickyPosts,
+    regularPosts: dedupedRegularPosts,
+  };
 }

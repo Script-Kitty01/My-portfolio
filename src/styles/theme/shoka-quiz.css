@@ -13,7 +13,7 @@ li.quiz {
 }
 
 .dark li.quiz {
-  border-color: hsl(0 0% 30%);
+  border-color: hsl(340 50% 85%);
 }
 
 /* Correct option indicator for no-JS */

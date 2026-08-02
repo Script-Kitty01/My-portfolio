@@ -10,6 +10,7 @@ export const uiStrings: UIStrings = {
   // ── ナビゲーション ──────────────────────────────────────────────
   'nav.home': 'ホーム',
   'nav.posts': '投稿',
+  'nav.projects': 'プロジェクト',
   'nav.categories': 'カテゴリー',
   'nav.tags': 'タグ',
   'nav.archives': 'アーカイブ',
@@ -18,6 +19,10 @@ export const uiStrings: UIStrings = {
   'nav.music': '音楽',
   'nav.weekly': '週刊',
   'nav.bangumi': 'オタ活の記録',
+  'nav.wishlist': 'ほしい物リスト',
+  'nav.allProjects': 'すべてのプロジェクト',
+  'nav.aiMlProjects': 'AI & ML',
+  'nav.webDevProjects': 'ウェブ開発',
 
   // ── 一般 ──────────────────────────────────────────────────
   'common.search': '検索',
@@ -28,8 +33,8 @@ export const uiStrings: UIStrings = {
   'common.loading': '読み込み中...',
   'common.noResults': '結果が見つかりません',
   'common.backToTop': 'トップに戻る',
-  'common.darkMode': 'ダークモード',
-  'common.lightMode': 'ライトモード',
+  'common.darkMode': 'チェリーピンク',
+  'common.lightMode': 'ライト',
   'common.toggleTheme': 'テーマを切り替え',
   'common.language': '言語',
   'common.toc': '目次',
@@ -40,9 +45,9 @@ export const uiStrings: UIStrings = {
   // ── 投稿 ────────────────────────────────────────────────────
   'post.readMore': '詳細を読む',
   'post.totalPosts': '{count}件の投稿',
-  'post.stickyPosts': '固定された投稿',
-  'post.postList': '投稿',
-  'post.featuredCategories': 'おすすめのカテゴリー',
+  'post.stickyPosts': '固定プロジェクト',
+  'post.postList': 'プロジェクト',
+  'post.featuredCategories': 'カテゴリー',
   'post.yearPosts': '{count}件の投稿',
   'post.readingTime': '{time}分で読み終えます',
   'post.wordCount': '{count}文字',
@@ -390,6 +395,13 @@ export const uiStrings: UIStrings = {
   'bangumi.noItems': 'コレクションがありません',
   'bangumi.error': '読み込みに失敗しました。もう一度お試しください。',
   'bangumi.retry': '再試行',
+  // ── Wishlist ───────────────────────────────────────────────
+  'wishlist.title': 'ほしい物リスト',
+  'wishlist.description': '私が欲しいものリスト — 気軽にプレゼントしてください！💝',
+  'wishlist.buyOnAmazon': 'Amazonで購入',
+  'wishlist.viewFullWishlist': 'Amazonで全リストを見る',
+  'wishlist.empty': 'まだアイテムがありません',
+  'wishlist.emptyHint': 'また後でチェックしてください！',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'つぶやき',

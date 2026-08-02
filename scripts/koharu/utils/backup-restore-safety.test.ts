@@ -117,9 +117,9 @@ test('validation and extraction use one private immutable archive snapshot', () 
 
 test('every historical basic manifest layout resolves to current restore targets', () => {
   const layouts = [
-    ['content/blog', 'config/site.yaml', 'pages/about.md', 'img/avatar.webp', 'env'],
-    ['content/blog', 'config/site.yaml', 'pages/about.md', 'img', 'env'],
-    ['content/blog', 'config/site.yaml', 'config/cms.yaml', 'pages/about.md', 'img', 'env'],
+    ['content/blog', 'config/site.yaml', 'pages/about.astro', 'img/avatar.webp', 'env'],
+    ['content/blog', 'config/site.yaml', 'pages/about.astro', 'img', 'env'],
+    ['content/blog', 'config/site.yaml', 'config/cms.yaml', 'pages/about.astro', 'img', 'env'],
     ['content/blog', 'config/site.yaml', 'pages', 'img', 'env'],
     ['content/blog', 'config', 'pages', 'img', 'env'],
   ];
@@ -157,25 +157,25 @@ test('historical file-level backup items restore to their original project paths
     fs.mkdirSync(path.join(stage, 'pages'), { recursive: true });
     fs.mkdirSync(path.join(stage, 'img'), { recursive: true });
     fs.writeFileSync(path.join(stage, 'config/site.yaml'), 'site:\n  title: restored\n');
-    fs.writeFileSync(path.join(stage, 'pages/about.md'), 'restored about');
+    fs.writeFileSync(path.join(stage, 'pages/about.astro'), 'restored about');
     fs.writeFileSync(path.join(stage, 'img/avatar.webp'), 'restored avatar');
     writeLegacyManifest(
       stage,
-      ['content/blog', 'config/site.yaml', 'pages/about.md', 'img/avatar.webp', 'env'],
-      ['config/site.yaml', 'pages/about.md', 'img/avatar.webp'],
+      ['content/blog', 'config/site.yaml', 'pages/about.astro', 'img/avatar.webp', 'env'],
+      ['config/site.yaml', 'pages/about.astro', 'img/avatar.webp'],
     );
     archive = createArchive(stage);
 
     const preview = getRestorePreview(archive, { projectRoot });
     assert.deepEqual(
       preview.items.map((item) => item.path),
-      ['config/site.yaml', 'src/pages/about.md', 'public/img/avatar.webp'],
+      ['config/site.yaml', 'src/pages/about.astro', 'public/img/avatar.webp'],
     );
 
     const output = restoreBackup(archive, { projectRoot });
-    assert.deepEqual(output.restoredFiles, ['config/site.yaml', 'src/pages/about.md', 'public/img/avatar.webp']);
+    assert.deepEqual(output.restoredFiles, ['config/site.yaml', 'src/pages/about.astro', 'public/img/avatar.webp']);
     assert.equal(fs.readFileSync(path.join(projectRoot, 'config/site.yaml'), 'utf8'), 'site:\n  title: restored\n');
-    assert.equal(fs.readFileSync(path.join(projectRoot, 'src/pages/about.md'), 'utf8'), 'restored about');
+    assert.equal(fs.readFileSync(path.join(projectRoot, 'src/pages/about.astro'), 'utf8'), 'restored about');
     assert.equal(fs.readFileSync(path.join(projectRoot, 'public/img/avatar.webp'), 'utf8'), 'restored avatar');
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
@@ -193,7 +193,7 @@ test('historical full image snapshots supersede the overlapping avatar item', ()
     const destinations = [
       'content/blog',
       'config/site.yaml',
-      'pages/about.md',
+      'pages/about.astro',
       'img/avatar.webp',
       'env',
       'img',
@@ -293,7 +293,9 @@ test('restore rejects archive items whose type disagrees with the backup contrac
   try {
     writePost(path.join(projectRoot, 'src/content/blog'), 'old.md', 'old');
 
-    fs.mkdirSync(path.join(directoryAsFileStage, 'content'), { recursive: true });
+    fs.mkdirSync(path.join(directoryAsFileStage, 'content'), {
+      recursive: true,
+    });
     fs.writeFileSync(path.join(directoryAsFileStage, 'content/blog'), 'not a directory');
     writeBasicManifest(directoryAsFileStage, ['content/blog']);
     archives.push(createArchive(directoryAsFileStage));

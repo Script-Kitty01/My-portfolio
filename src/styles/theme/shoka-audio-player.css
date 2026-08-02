@@ -15,7 +15,11 @@
   font-size: 1em;
   font-weight: 500;
   color: var(--player-muted-fg);
-  background: linear-gradient(135deg, var(--player-bg) 0%, hsl(var(--muted) / 0.3) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--player-bg) 0%,
+    hsl(var(--muted) / 0.3) 100%
+  );
 }
 
 .audio-player-spinner {
@@ -160,7 +164,11 @@
 }
 
 .audio-player-cover-placeholder {
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.5), hsl(var(--muted)));
+  background: linear-gradient(
+    135deg,
+    hsl(var(--primary) / 0.5),
+    hsl(var(--muted))
+  );
 }
 
 /* -- Tonearm (needle) ----------------------------------------------------- */
@@ -191,7 +199,11 @@
   height: 36px;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 40% 38%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(
+      circle at 40% 38%,
+      rgba(255, 255, 255, 0.15) 0%,
+      transparent 50%
+    ),
     radial-gradient(circle, #555 0%, #333 40%, #444 60%, #222 100%);
   box-shadow:
     0 2px 6px rgba(0, 0, 0, 0.4),
@@ -301,60 +313,73 @@
   transform: translateX(-50%);
   width: 12px;
   height: 18px;
-  background: linear-gradient(to bottom, hsl(var(--primary)), hsl(var(--primary) / 0.85));
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--primary)),
+    hsl(var(--primary) / 0.85)
+  );
   border-radius: 2px 2px 1px 1px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
   border-bottom: 3px solid #888;
 }
 
-/* -- Tonearm dark mode overrides ------------------------------------------ */
+/* -- Tonearm cherry pink mode overrides ------------------------------------------ */
 .dark .audio-player-needle::before {
   background:
-    radial-gradient(circle at 40% 38%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-    radial-gradient(circle, #444 0%, #222 40%, #333 60%, #111 100%);
-  border-color: #0a0a0a;
+    radial-gradient(
+      circle at 40% 38%,
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(circle, #f8c4d4 0%, #e91e63 40%, #f06292 60%, #c2185b 100%);
+  border-color: #ad1457;
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.6),
-    inset 0 1px 1px rgba(255, 255, 255, 0.06);
+    0 2px 8px rgba(233, 30, 99, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
 }
 
 .dark .audio-player-needle::after {
-  background: radial-gradient(circle at 38% 35%, #ccc 0%, #888 40%, #666 100%);
-  border-color: #555;
+  background: radial-gradient(
+    circle at 38% 35%,
+    #fff 0%,
+    #f8c4d4 40%,
+    #f48fb1 100%
+  );
+  border-color: #e91e63;
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.25),
-    0 1px 3px rgba(0, 0, 0, 0.5);
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    0 1px 3px rgba(233, 30, 99, 0.25);
 }
 
 .dark .audio-player-needle-arm {
-  background: linear-gradient(to right, #2a2a2a, #404040, #2a2a2a);
-  box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(to right, #f8c4d4, #f48fb1, #f8c4d4);
+  box-shadow: 1px 2px 5px rgba(233, 30, 99, 0.2);
 }
 
 .dark .audio-player-needle-arm::before {
-  background: linear-gradient(to bottom, #555, #333, #444);
+  background: linear-gradient(to bottom, #f48fb1, #e91e63, #f06292);
   box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px rgba(255, 255, 255, 0.06);
+    0 1px 3px rgba(233, 30, 99, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
 }
 
 .dark .audio-player-needle-arm::after {
-  background: linear-gradient(to bottom, #383838, #222);
+  background: linear-gradient(to bottom, #f8c4d4, #c2185b);
 }
 
 .dark .audio-player-needle-head {
-  background: linear-gradient(to right, #2a2a2a, #404040, #2a2a2a);
-  box-shadow: -1px 2px 5px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(to right, #f8c4d4, #f48fb1, #f8c4d4);
+  box-shadow: -1px 2px 5px rgba(233, 30, 99, 0.2);
 }
 
 .dark .audio-player-needle-head::before {
-  background: linear-gradient(to bottom, #444, #2a2a2a);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(to bottom, #f48fb1, #f8c4d4);
+  box-shadow: 0 1px 3px rgba(233, 30, 99, 0.2);
 }
 
 .dark .audio-player-needle-head::after {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-  border-bottom-color: #666;
+  box-shadow: 0 2px 6px rgba(233, 30, 99, 0.25);
+  border-bottom-color: #f48fb1;
 }
 
 /* =============================================================================

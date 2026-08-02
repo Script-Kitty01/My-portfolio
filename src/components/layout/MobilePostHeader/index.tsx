@@ -36,7 +36,7 @@ function Logo({ logoElement, logoText, logoSrc }: Pick<MobilePostHeaderProps, 'l
   return (
     <a href="/" className="flex items-center gap-1">
       {logoElement === 'svg' && logoSrc ? (
-        <img src={logoSrc} alt={siteConfig?.alternate ?? siteConfig?.name} className="h-8" height={32} />
+        <img src={logoSrc} alt={siteConfig?.alternate ?? siteConfig?.name} className="h-12 opacity-100" height={48} />
       ) : (
         <span className="logo-text">{logoText}</span>
       )}
@@ -77,7 +77,10 @@ export function MobilePostHeader({
   const showHeadingMode = isPostPage && isMobile && headings.length > 0 && currentHeading !== null;
 
   // Handle heading click in TOC dropdown
-  const handleHeadingClick = useHeadingClickHandler({ headings, setExpandedIds });
+  const handleHeadingClick = useHeadingClickHandler({
+    headings,
+    setExpandedIds,
+  });
 
   // If not mobile or not a post page, always show logo
   if (!isMobile) {

@@ -1,0 +1,34 @@
+---
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { WishlistGrid } from '@components/wishlist';
+import { CONTENT_PADDING } from '@constants/layout';
+import { siteConfig, wishlistConfig } from '@constants/site-config';
+import Layout from '@layouts/Layout.astro';
+import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { Comment } from '@/components/comment';
+import { getLocaleFromUrl, t } from '@/i18n';
+
+if (!wishlistConfig) return Astro.redirect('/404');
+
+const locale = getLocaleFromUrl(Astro.url.pathname);
+const title = `${t(locale, 'wishlist.title')} | ${siteConfig.title}`;
+const description = t(locale, 'wishlist.description');
+---
+
+<Layout title={title} description={description}>
+  <TwoColumnLayout>
+    <Cover slot="cover" title={t(locale, 'wishlist.title')} />
+    <HomeSider slot="sider" />
+    <div
+      class={`bg-gradient-start shadow-box tablet:shadow-none flex flex-col overflow-hidden ${CONTENT_PADDING.standard}`}
+    >
+      <WishlistGrid
+        client:load
+        items={wishlistConfig.items}
+        amazonUrl={wishlistConfig.amazonUrl}
+      />
+      <Comment />
+    </div>
+  </TwoColumnLayout>
+</Layout>

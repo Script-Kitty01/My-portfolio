@@ -1,7 +1,9 @@
 import Popover from '@components/ui/popover';
 import type { Router } from '@constants/router';
+import { defaultCoverList } from '@constants/site-config';
 import { Icon } from '@iconify/react';
 import { cn } from '@lib/utils';
+import { AnimatePresence, m } from 'motion/react';
 import { memo, useCallback, useState } from 'react';
 import { defaultLocale, localizedPath, resolveNavName, stripLocaleFromPath, t } from '@/i18n';
 
@@ -12,8 +14,14 @@ interface DropdownNavProps {
   locale?: string;
 }
 
+// Pick a deterministic image for each child index
+function getImageForIndex(index: number): string {
+  return defaultCoverList[index % defaultCoverList.length] ?? defaultCoverList[0];
+}
+
 const DropdownNavComponent = ({ item, currentPath, className, locale = defaultLocale }: DropdownNavProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const { icon, children } = item;
   const name = resolveNavName(item.nameKey, item.name, locale);
 
@@ -35,25 +43,40 @@ const DropdownNavComponent = ({ item, currentPath, className, locale = defaultLo
                   key={child.path}
                   href={childUrl}
                   className={cn(
-                    'group px-4 py-2 text-base outline-hidden transition-colors duration-300 hover:bg-gradient-shoka-button',
+                    'group relative px-4 py-2 text-base outline-hidden transition-colors duration-300 hover:bg-gradient-shoka-button',
                     {
                       'rounded-ss-2xl': index === 0,
                       'rounded-ee-2xl': index === children.length - 1,
                       'bg-gradient-shoka-button text-muted': strippedPath === child.path,
                     },
                   )}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
                 >
                   <div className="flex items-center gap-2 text-white transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white">
                     {child.icon && <Icon icon={child.icon} className="size-4" />}
                     {childName}
                   </div>
+                  <AnimatePresence>
+                    {hoveredIndex === index && (
+                      <m.img
+                        initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.8, y: 10 }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
+                        src={getImageForIndex(index)}
+                        alt={childName}
+                        className="absolute top-1/2 left-full z-50 ml-3 h-24 w-36 -translate-y-1/2 rounded-lg object-cover shadow-xl ring-1 ring-white/20"
+                      />
+                    )}
+                  </AnimatePresence>
                 </a>
               );
             })
           : null}
       </div>
     ),
-    [children, strippedPath, locale],
+    [children, strippedPath, locale, hoveredIndex],
   );
 
   return (

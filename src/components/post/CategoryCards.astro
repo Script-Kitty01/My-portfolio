@@ -57,7 +57,9 @@ const categoryPosts: CategoryWithPosts[] = await Promise.all(
         ? localizedPath(Routes.Categories + '/' + (category?.link.split('/').slice(0, -1).join('/') ?? ''), locale)
         : '';
       const categoryInfo = category?.category;
-      const categoryLink = localizedPath(Routes.Categories + '/' + (category?.link ?? ''), locale);
+      const categoryLink = category.link === 'projects'
+        ? localizedPath('/projects', locale)
+        : localizedPath(Routes.Categories + '/' + (category?.link ?? ''), locale);
       const childrenLen = categoryInfo?.children?.length ?? 0;
       const posts = category?.posts?.slice(0, 6 - (childrenLen ?? 0));
       const displayName = translateCategoryName(category?.label ?? categoryInfo?.name ?? '', locale);

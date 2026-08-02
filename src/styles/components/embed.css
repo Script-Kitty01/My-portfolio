@@ -18,8 +18,8 @@
 }
 
 [data-theme="dark"] .react-tweet-theme {
-  --tweet-bg-color: hsl(var(--card));
-  --tweet-bg-color-hover: hsl(var(--card) / 0.8);
+  --tweet-bg-color: hsl(350 100% 98%);
+  --tweet-bg-color-hover: hsl(350 60% 94%);
 }
 
 [data-theme="light"] .react-tweet-theme {

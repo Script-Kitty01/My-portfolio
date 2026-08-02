@@ -1,5 +1,6 @@
 :root {
-  --theme-toggle-color: currentColor;
+  --theme-toggle-color: #ffbb52;
+  --theme-pink-color: #ff6b9d;
 }
 
 .theme-toggle {
@@ -11,7 +12,7 @@
   width: 36px;
   height: 36px;
   position: relative;
-  box-shadow: inset 16px -16px 0 0 var(--theme-toggle-color, #ffbb52);
+  box-shadow: inset 16px -16px 0 0 var(--theme-toggle-color);
   transform: scale(1) rotate(-2deg);
   transition:
     box-shadow 0.5s ease 0s,
@@ -40,21 +41,21 @@
   top: 50%;
   left: 50%;
   box-shadow:
-    0 -23px 0 var(--theme-toggle-color, #ffbb52),
-    0 23px 0 var(--theme-toggle-color, #ffbb52),
-    23px 0 0 var(--theme-toggle-color, #ffbb52),
-    -23px 0 0 var(--theme-toggle-color, #ffbb52),
-    15px 15px 0 var(--theme-toggle-color, #ffbb52),
-    -15px 15px 0 var(--theme-toggle-color, #ffbb52),
-    15px -15px 0 var(--theme-toggle-color, #ffbb52),
-    -15px -15px 0 var(--theme-toggle-color, #ffbb52);
+    0 -23px 0 var(--theme-toggle-color),
+    0 23px 0 var(--theme-toggle-color),
+    23px 0 0 var(--theme-toggle-color),
+    -23px 0 0 var(--theme-toggle-color),
+    15px 15px 0 var(--theme-toggle-color),
+    -15px 15px 0 var(--theme-toggle-color),
+    15px -15px 0 var(--theme-toggle-color),
+    -15px -15px 0 var(--theme-toggle-color);
   transform: scale(0);
   transition: all 0.3s ease;
 }
 
-/* Dark mode (moon) */
+/* Cherry Pink mode (cherry blossom) */
 input:checked + .toggle-indicator {
-  box-shadow: inset 32px -32px 0 0 var(--theme-background-color, #17181c);
+  box-shadow: inset 32px -32px 0 0 var(--theme-pink-color);
   transform: scale(0.5) rotate(0deg);
   transition:
     transform 0.3s ease 0.1s,
@@ -62,7 +63,7 @@ input:checked + .toggle-indicator {
 }
 
 input:checked + .toggle-indicator::before {
-  background: var(--theme-toggle-color, #ffbb52);
+  background: var(--theme-pink-color);
   transition: background 0.3s ease 0.1s;
 }
 

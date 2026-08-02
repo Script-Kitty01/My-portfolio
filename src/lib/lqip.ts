@@ -16,8 +16,8 @@ try {
 
 /**
  * Convert image path to LQIP key
- * @param imagePath Full path like /img/cover/1.webp
- * @returns Short key like cover/1.webp
+ * @param imagePath Full path like /img/whimsical_images/image-2.jpg
+ * @returns Short key like whimsical_images/image-2.jpg
  */
 function imagePathToKey(imagePath: string): string {
   return imagePath.replace(/^\/img\//, '');
@@ -25,7 +25,7 @@ function imagePathToKey(imagePath: string): string {
 
 /**
  * Get the LQIP gradient CSS for an image
- * @param imagePath Image path (e.g., /img/cover/1.webp)
+ * @param imagePath Image path (e.g., /img/whimsical_images/image-2.jpg)
  * @returns CSS gradient string or undefined if not found
  */
 export function getLqipGradient(imagePath: string): string | undefined {
@@ -63,7 +63,10 @@ export function getLqipStyle(imagePath: string): string | undefined {
 /**
  * Get LQIP props for component usage
  */
-export function getLqipProps(imagePath: string): { style?: string; class?: string } {
+export function getLqipProps(imagePath: string): {
+  style?: string;
+  class?: string;
+} {
   if (isExternalImage(imagePath)) {
     return { class: 'lqip-fallback' };
   }

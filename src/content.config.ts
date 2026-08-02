@@ -28,7 +28,10 @@ const dateInSiteTimezone = z
   });
 
 const blogCollection = defineCollection({
-  loader: glob({ pattern: BLOG_CONTENT_GLOB_PATTERN, base: './src/content/blog' }),
+  loader: glob({
+    pattern: BLOG_CONTENT_GLOB_PATTERN,
+    base: './src/content/blog',
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -56,6 +59,10 @@ const blogCollection = defineCollection({
     password: z.string().optional(),
     /** Keywords for SEO */
     keywords: z.array(z.string()).optional(),
+    /** External project URL - when set, card title links here instead of post page */
+    projectUrl: z.string().optional(),
+    /** Live demo URL for projects */
+    liveUrl: z.string().optional(),
   }) satisfies z.ZodType<BlogSchema, BlogSchemaInput>,
 });
 

@@ -9,6 +9,7 @@ export const uiStrings = {
   // ── Navigation ──────────────────────────────────────────────
   'nav.home': '首页',
   'nav.posts': '文章',
+  'nav.projects': '项目',
   'nav.categories': '分类',
   'nav.tags': '标签',
   'nav.archives': '归档',
@@ -17,6 +18,10 @@ export const uiStrings = {
   'nav.music': '歌单',
   'nav.weekly': '周刊',
   'nav.bangumi': '追番',
+  'nav.wishlist': '心愿单',
+  'nav.allProjects': '全部项目',
+  'nav.aiMlProjects': 'AI & ML',
+  'nav.webDevProjects': 'Web 开发',
 
   // ── Common ──────────────────────────────────────────────────
   'common.search': '搜索',
@@ -27,8 +32,8 @@ export const uiStrings = {
   'common.loading': '加载中...',
   'common.noResults': '没有找到结果',
   'common.backToTop': '回到顶部',
-  'common.darkMode': '深色模式',
-  'common.lightMode': '浅色模式',
+  'common.darkMode': '樱花粉',
+  'common.lightMode': '浅色',
   'common.toggleTheme': '切换主题',
   'common.language': '语言',
   'common.toc': '目录',
@@ -39,9 +44,9 @@ export const uiStrings = {
   // ── Post ────────────────────────────────────────────────────
   'post.readMore': '阅读全文',
   'post.totalPosts': '共 {count} 篇文章',
-  'post.stickyPosts': '置顶文章',
-  'post.postList': '文章列表',
-  'post.featuredCategories': '精选分类',
+  'post.stickyPosts': '置顶项目',
+  'post.postList': '项目',
+  'post.featuredCategories': '分类',
   'post.yearPosts': '{count} 篇文章',
   'post.readingTime': '{time} 分钟阅读',
   'post.wordCount': '{count} 字',
@@ -387,6 +392,13 @@ export const uiStrings = {
   'bangumi.noItems': '暂无收藏',
   'bangumi.error': '加载失败，请稍后重试',
   'bangumi.retry': '重试',
+  // ── Wishlist ───────────────────────────────────────────────
+  'wishlist.title': '心愿单',
+  'wishlist.description': '我想要的礼物清单 — 欢迎给我惊喜！💝',
+  'wishlist.buyOnAmazon': '在亚马逊购买',
+  'wishlist.viewFullWishlist': '查看完整心愿单',
+  'wishlist.empty': '暂无物品',
+  'wishlist.emptyHint': '稍后再来看看吧！',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': '碎碎念',

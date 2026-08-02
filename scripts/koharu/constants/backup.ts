@@ -38,8 +38,21 @@ export const BACKUP_ITEMS: BackupItem[] = [
     kind: 'directory',
     replaceOnRestore: true,
   },
-  { src: 'config', dest: 'config', label: '网站配置', required: true, kind: 'directory' },
-  { src: 'src/pages', dest: 'pages', label: '独立页面', required: true, kind: 'directory', pattern: '*.md' },
+  {
+    src: 'config',
+    dest: 'config',
+    label: '网站配置',
+    required: true,
+    kind: 'directory',
+  },
+  {
+    src: 'src/pages',
+    dest: 'pages',
+    label: '独立页面',
+    required: true,
+    kind: 'directory',
+    pattern: '*.md',
+  },
   {
     src: 'public/img',
     dest: 'img',
@@ -50,8 +63,20 @@ export const BACKUP_ITEMS: BackupItem[] = [
   },
   { src: '.env', dest: 'env', label: '环境变量', required: true, kind: 'file' },
   // 完整备份额外项目
-  { src: 'public/favicon.ico', dest: 'favicon.ico', label: '网站图标', required: false, kind: 'file' },
-  { src: 'src/assets/lqips.json', dest: 'assets/lqips.json', label: 'LQIP 数据', required: false, kind: 'file' },
+  {
+    src: 'public/favicon.ico',
+    dest: 'favicon.ico',
+    label: '网站图标',
+    required: false,
+    kind: 'file',
+  },
+  {
+    src: 'src/assets/lqips.json',
+    dest: 'assets/lqips.json',
+    label: 'LQIP 数据',
+    required: false,
+    kind: 'file',
+  },
   {
     src: 'src/assets/similarities.json',
     dest: 'assets/similarities.json',
@@ -59,7 +84,13 @@ export const BACKUP_ITEMS: BackupItem[] = [
     required: false,
     kind: 'file',
   },
-  { src: 'src/assets/summaries.json', dest: 'assets/summaries.json', label: 'AI 摘要数据', required: false, kind: 'file' },
+  {
+    src: 'src/assets/summaries.json',
+    dest: 'assets/summaries.json',
+    label: 'AI 摘要数据',
+    required: false,
+    kind: 'file',
+  },
 ];
 
 const FULL_BACKUP_DESTINATIONS = [
@@ -77,15 +108,15 @@ export interface LegacyBackupLayout {
 /** Exact manifest layouts emitted before backup schema versions were introduced. */
 export const LEGACY_BACKUP_LAYOUTS: LegacyBackupLayout[] = [
   {
-    basicDestinations: ['content/blog', 'config/site.yaml', 'pages/about.md', 'img/avatar.webp', 'env'],
+    basicDestinations: ['content/blog', 'config/site.yaml', 'pages/about.astro', 'img/avatar.webp', 'env'],
     fullOnlyDestinations: ['img', ...FULL_BACKUP_DESTINATIONS],
   },
   {
-    basicDestinations: ['content/blog', 'config/site.yaml', 'pages/about.md', 'img', 'env'],
+    basicDestinations: ['content/blog', 'config/site.yaml', 'pages/about.astro', 'img', 'env'],
     fullOnlyDestinations: FULL_BACKUP_DESTINATIONS,
   },
   {
-    basicDestinations: ['content/blog', 'config/site.yaml', 'config/cms.yaml', 'pages/about.md', 'img', 'env'],
+    basicDestinations: ['content/blog', 'config/site.yaml', 'config/cms.yaml', 'pages/about.astro', 'img', 'env'],
     fullOnlyDestinations: FULL_BACKUP_DESTINATIONS,
   },
   {
@@ -114,8 +145,8 @@ const LEGACY_BACKUP_ITEM_ALIASES: BackupItem[] = [
     kind: 'file',
   },
   {
-    src: 'src/pages/about.md',
-    dest: 'pages/about.md',
+    src: 'src/pages/about.astro',
+    dest: 'pages/about.astro',
     label: '关于页面',
     required: true,
     kind: 'file',

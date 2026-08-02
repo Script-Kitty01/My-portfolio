@@ -604,6 +604,34 @@ export interface BangumiConfig {
 }
 
 // =============================================================================
+// Wishlist Configuration
+// =============================================================================
+
+export interface WishlistItem {
+  /** Item name */
+  name: string;
+  /** Short description */
+  description: string;
+  /** Image URL (optional) */
+  image?: string;
+  /** Price display string (optional) */
+  price?: string;
+  /** Amazon product URL */
+  amazonUrl: string;
+}
+
+export interface WishlistConfig {
+  /** Amazon wishlist share URL */
+  amazonUrl: string;
+  /** Navigation display name, defaults to i18n key 'nav.wishlist' */
+  label?: string;
+  /** Navigation icon (Iconify format), defaults to 'ri:heart-2-fill' */
+  icon?: string;
+  /** Wishlist items */
+  items: WishlistItem[];
+}
+
+// =============================================================================
 // i18n Configuration
 // =============================================================================
 
@@ -649,6 +677,8 @@ export interface SiteYamlConfig {
   bgm?: BgmConfig;
   /** Bangumi media tracking page — comment out to disable */
   bangumi?: BangumiConfig;
+  /** Wishlist page — comment out to disable */
+  wishlist?: WishlistConfig;
   christmas?: ChristmasConfig;
   /** Development tools configuration (dev only) */
   dev?: DevConfig;

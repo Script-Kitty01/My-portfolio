@@ -31,13 +31,17 @@ export type PostFieldMap = {
   wordCount: number; // from reading-time
   readingTime: string; // from reading-time
   postLocale: string; // from getPostLocale()
+  projectUrl: string | undefined; // external project link
+  liveUrl: string | undefined; // live demo link
 };
 
 /**
  * 字段提取器映射
  * 每个字段对应一个从 BlogPost 提取值的函数
  */
-const fieldExtractors: { [K in keyof PostFieldMap]: (post: BlogPost, locale: string) => PostFieldMap[K] } = {
+const fieldExtractors: {
+  [K in keyof PostFieldMap]: (post: BlogPost, locale: string) => PostFieldMap[K];
+} = {
   // 直接字段
   slug: (p) => getPostSlug(p),
   link: (p) => p.data?.link,
@@ -53,6 +57,8 @@ const fieldExtractors: { [K in keyof PostFieldMap]: (post: BlogPost, locale: str
   wordCount: (p) => getPostReadingTime(p).words,
   readingTime: (p) => getPostReadingTime(p).text,
   postLocale: (p) => getPostLocale(p),
+  projectUrl: (p) => p.data?.projectUrl,
+  liveUrl: (p) => p.data?.liveUrl,
 };
 
 /**
@@ -107,6 +113,8 @@ const POST_CARD_DATA_KEYS = [
   'wordCount',
   'readingTime',
   'postLocale',
+  'projectUrl',
+  'liveUrl',
 ] as const;
 
 /**

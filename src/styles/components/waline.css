@@ -12,16 +12,16 @@
   --waline-active-color: #ed788c;
 }
 
-/* === 暗色模式 (Dark Mode) === */
+/* === Cherry Pink Mode === */
 html.dark body {
-  /* 主题色 - 暗色模式下使用更亮的颜色以保持对比度 */
-  --waline-theme-color: #ed788c;
-  --waline-active-color: #f09aab;
+  /* 主题色 - cherry pink mode */
+  --waline-theme-color: #e91e63;
+  --waline-active-color: #ff6b9d;
 
-  --waline-color: #8e8e8e;
-  --waline-disable-bg-color: hsl(0, 0%, 70%);
-  --waline-info-bg-color: #8e8e8e;
-  --waline-info-color: #fff;
+  --waline-color: #5c2d3e;
+  --waline-disable-bg-color: hsl(340, 30%, 80%);
+  --waline-info-bg-color: #f8c4d4;
+  --waline-info-color: #5c2d3e;
 }
 
 /* === 额外的样式优化 (Additional Styles) === */

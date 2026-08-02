@@ -26,7 +26,7 @@
 }
 
 .dark .friend-link-card {
-  border-color: hsl(0 0% 30%);
+  border-color: hsl(340 50% 85%);
 }
 
 .friend-link-card:hover {
@@ -36,7 +36,7 @@
 }
 
 .dark .friend-link-card:hover {
-  box-shadow: 0 4px 12px hsl(0 0% 0% / 0.3);
+  box-shadow: 0 4px 12px hsl(340 82% 58% / 0.2);
 }
 
 .friend-link-card .avatar {

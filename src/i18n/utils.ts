@@ -7,8 +7,11 @@
 
 import { defaultLocale, isLocaleSupported } from './config';
 import { translations } from './translations';
-import { uiStrings as defaultStrings } from './translations/zh';
+import { uiStrings as zhStrings } from './translations/zh';
 import type { Locale, TranslationKey, TranslationParams } from './types';
+
+/** Fallback strings: use the configured default locale's dictionary */
+const defaultStrings = translations[defaultLocale] ?? zhStrings;
 
 /** Replace `{param}` placeholders in a string with provided values. */
 function interpolate(value: string, params?: TranslationParams): string {

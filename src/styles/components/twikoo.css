@@ -26,54 +26,54 @@
   border-color: #ed788c;
 }
 
-/* === Dark mode === */
+/* === Cherry Pink mode === */
 html.dark .tk-comments-container {
-  color: #c8c8c8;
+  color: #5c2d3e;
 }
 
 html.dark .tk-comments-container .tk-meta-input .el-input .el-input__inner,
 html.dark .tk-comments-container .tk-content,
 html.dark .tk-comments-container .tk-main .tk-nick {
-  color: #c8c8c8;
+  color: #5c2d3e;
 }
 
 html.dark .tk-comments-container .tk-meta-input .el-input .el-input__inner {
-  background-color: transparent;
-  border-color: #444;
+  background-color: #fff5f7;
+  border-color: #f0c4d0;
 }
 
 html.dark .tk-comments-container .tk-icon {
-  filter: invert(0.8);
+  filter: invert(0.3) sepia(1) hue-rotate(310deg) saturate(3);
 }
 
 html.dark .tk-comments-container a {
-  color: #ed788c;
+  color: #e91e63;
 }
 
 html.dark .tk-comments-container a:hover {
-  color: #f09aab;
+  color: #ff6b9d;
 }
 
 html.dark .tk-comments-container .tk-submit .tk-row .tk-btn.tk-send-btn {
-  background-color: #ed788c;
-  border-color: #ed788c;
+  background-color: #e91e63;
+  border-color: #e91e63;
 }
 
 html.dark .tk-comments-container .tk-submit .tk-row .tk-btn.tk-send-btn:hover {
-  background-color: #f09aab;
-  border-color: #f09aab;
+  background-color: #ff6b9d;
+  border-color: #ff6b9d;
 }
 
 html.dark .tk-comments-container .tk-admin-warn {
-  background-color: #2a2a2a;
-  border-color: #444;
-  color: #c8c8c8;
+  background-color: #fff0f3;
+  border-color: #f0c4d0;
+  color: #5c2d3e;
 }
 
 html.dark .tk-comments-container .tk-extras {
-  color: #888;
+  color: #9a7a85;
 }
 
 html.dark .tk-comments-container .tk-action-icon {
-  filter: invert(0.7);
+  filter: invert(0.3) sepia(1) hue-rotate(310deg) saturate(3);
 }

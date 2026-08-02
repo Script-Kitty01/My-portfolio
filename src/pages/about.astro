@@ -1,0 +1,242 @@
+---
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { CONTENT_PADDING } from '@constants/layout';
+import { seoConfig, siteConfig } from '@constants/site-config';
+import Layout from '@layouts/Layout.astro';
+import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { getLocaleFromUrl, t } from '@/i18n';
+
+const locale = getLocaleFromUrl(Astro.url.pathname);
+const title = `About | ${seoConfig.title}`;
+
+// ── Skills data ──────────────────────────────────────────────
+const skillGroups = [
+  {
+    title: 'Frontend',
+    icon: 'ri:window-line',
+    skills: ['TypeScript', 'React', 'Next.js', 'Astro', 'Tailwind CSS', 'HTML/CSS'],
+  },
+  {
+    title: 'Backend',
+    icon: 'ri:server-line',
+    skills: ['Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'REST APIs', 'GraphQL'],
+  },
+  {
+    title: 'AI / ML',
+    icon: 'ri:brain-line',
+    skills: ['TensorFlow', 'LangChain', 'OpenAI APIs', 'RAG', 'Prompt Engineering', 'Vector DBs'],
+  },
+  {
+    title: 'DevOps',
+    icon: 'ri:cloud-line',
+    skills: ['Docker', 'GitHub Actions', 'Vercel', 'Cloudflare', 'CI/CD', 'Linux'],
+  },
+  {
+    title: 'Tools',
+    icon: 'ri:tools-line',
+    skills: ['VS Code', 'Git', 'Figma', 'Notion', 'Postman', 'pnpm'],
+  },
+];
+
+// ── Projects data ────────────────────────────────────────────
+const projects = [
+  {
+    name: 'Columbina',
+    description:
+      'AI-powered Endpoint Detection & Response (EDR) system with real-time threat detection, behavioral analysis, and automated incident response.',
+    link: 'https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git',
+    icon: 'ri:shield-check-line',
+  },
+  {
+    name: 'Portfolio 2026',
+    description: 'This site — built with Astro, Tailwind CSS, and deployed on Cloudflare.',
+    link: 'https://github.com/Script-Kitty01/newportfolio2026',
+    icon: 'ri:palette-line',
+  },
+];
+
+// ── Links data ───────────────────────────────────────────────
+const links = [
+  {
+    label: 'GitHub',
+    url: 'https://github.com/Script-Kitty01',
+    icon: 'ri:github-fill',
+    color: '#e91e63',
+  },
+  {
+    label: 'Email',
+    url: 'mailto:bushraaamira06@gmail.com',
+    icon: 'ri:mail-fill',
+    color: '#ff6b9d',
+  },
+  {
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/aamira-bushra/',
+    icon: 'ri:linkedin-box-fill',
+    color: '#c2185b',
+  },
+];
+
+// ── Decorative whimsical images (small icons) ────────────────
+const decorImages = [
+  '/img/whimsical_images/image-3.jpg',
+  '/img/whimsical_images/image-7.jpg',
+  '/img/whimsical_images/image-12.jpg',
+  '/img/whimsical_images/image-18.jpg',
+];
+---
+
+<Layout title={title} description="About Aamira — Full-Stack Developer & AI Engineer">
+  <TwoColumnLayout>
+    <Cover slot="cover" title="About Me" compact />
+    <HomeSider slot="sider" />
+
+    <div class={`bg-gradient-start shadow-box tablet:shadow-none flex flex-col gap-6 overflow-hidden ${CONTENT_PADDING.standard}`}>
+
+      <!-- ═══════════════════════════════════════════════════════
+           SUMMARY CARD
+           ═══════════════════════════════════════════════════════ -->
+      <div class="shadow-card bg-gradient-start relative overflow-hidden rounded-2xl p-6">
+        <!-- Decorative corner image -->
+        <img
+          src={decorImages[0]}
+          alt=""
+          class="absolute top-3 right-3 h-12 w-12 rounded-full object-cover opacity-40"
+          loading="lazy"
+          aria-hidden="true"
+        />
+        <div class="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+          <img
+            src={siteConfig.avatar ?? '/img/avatar.webp'}
+            alt="Aamira"
+            class="h-24 w-24 rounded-full object-cover shadow-card"
+            loading="eager"
+          />
+          <div class="flex-1 text-center sm:text-left">
+            <h2 class="text-2xl font-bold">Hi, I'm Aamira 👋</h2>
+            <p class="text-muted-foreground mt-1 text-lg font-medium">
+              Full-Stack Developer & AI Engineer
+            </p>
+            <p class="text-muted-foreground mt-3 leading-relaxed">
+              I build modern web applications and intelligent systems.
+              Passionate about clean, performant software that solves real problems.
+              My work spans responsive frontends, robust backends, and AI/ML integration.
+            </p>
+            <blockquote class="border-primary/30 text-muted-foreground mt-3 border-l-3 pl-4 italic">
+              Build things that matter. Ship fast. Learn constantly.
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════
+           SKILLS SECTION
+           ═══════════════════════════════════════════════════════ -->
+      <div>
+        <div class="mb-4 flex items-center gap-2">
+          <img
+            src={decorImages[1]}
+            alt=""
+            class="h-8 w-8 rounded-full object-cover"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <h2 class="text-xl font-bold">Tech Stack</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group) => (
+            <div class="shadow-card bg-gradient-start rounded-xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-darker">
+              <div class="mb-3 flex items-center gap-2">
+                <Icon name={group.icon} class="text-primary size-5" />
+                <h3 class="font-semibold text-lg">{group.title}</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span class="bg-primary/10 text-primary rounded-full px-3 py-1 text-sm font-medium">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════
+           PROJECTS SECTION
+           ═══════════════════════════════════════════════════════ -->
+      <div>
+        <div class="mb-4 flex items-center gap-2">
+          <img
+            src={decorImages[2]}
+            alt=""
+            class="h-8 w-8 rounded-full object-cover"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <h2 class="text-xl font-bold">Featured Projects</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {projects.map((project) => (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shadow-card bg-gradient-start group block rounded-xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-darker"
+            >
+              <div class="mb-2 flex items-center gap-2">
+                <Icon name={project.icon} class="text-primary size-5 transition-transform duration-300 group-hover:scale-110" />
+                <h3 class="font-semibold text-lg group-hover:text-primary transition-colors">{project.name}</h3>
+              </div>
+              <p class="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
+              <div class="text-primary mt-3 flex items-center gap-1 text-sm font-medium">
+                <span>View Project</span>
+                <Icon name="ri:arrow-right-line" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════
+           LINKS / CONTACT SECTION
+           ═══════════════════════════════════════════════════════ -->
+      <div>
+        <div class="mb-4 flex items-center gap-2">
+          <img
+            src={decorImages[3]}
+            alt=""
+            class="h-8 w-8 rounded-full object-cover"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <h2 class="text-xl font-bold">Connect</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {links.map((link) => (
+            <a
+              href={link.url}
+              target={link.label === 'Email' ? undefined : '_blank'}
+              rel={link.label === 'Email' ? undefined : 'noopener noreferrer'}
+              class="shadow-card bg-gradient-start group flex flex-col items-center gap-3 rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-darker"
+            >
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
+                style={`background-color: ${link.color}18; color: ${link.color}`}
+              >
+                <Icon name={link.icon} class="size-7" />
+              </div>
+              <span class="font-semibold">{link.label}</span>
+              <span class="text-muted-foreground text-center text-xs break-all">
+                {link.label === 'Email' ? 'bushraaamira06@gmail.com' : link.url.replace('https://', '')}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </TwoColumnLayout>
+</Layout>

@@ -26,10 +26,10 @@ export const RESERVED_ROUTES = new Set([
   'posts',
   'archives',
   'bangumi',
+  'wishlist',
   'music',
   '404',
   // Special files
-  'rss.xml',
   'rss',
   'sitemap.xml',
   'sitemap-index.xml',

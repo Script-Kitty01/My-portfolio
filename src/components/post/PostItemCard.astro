@@ -38,13 +38,29 @@ const {
 const showTags = showTagsProp ?? !isSimple;
 const hideCover = hideCoverProp ?? isSimple;
 
-const { cover, date, categories, title, draft, description, slug, link, tags, wordCount, readingTime, postLocale } = data ?? {};
+const {
+  cover,
+  date,
+  categories,
+  title,
+  draft,
+  description,
+  slug,
+  link,
+  tags,
+  wordCount,
+  readingTime,
+  postLocale,
+  projectUrl,
+  liveUrl,
+} = data ?? {};
 
 const locale = getLocaleFromUrl(Astro.url.pathname);
 const finalCover = cover ?? randomCover ?? defaultCoverList[0];
 const href = localizedPath(routeBuilder(Routes.Post, { slug, link, title }), locale);
 const isDraft = import.meta.env.DEV && draft === true;
 const isFallback = postLocale != null && locale !== defaultLocale && postLocale !== locale;
+const isProject = !!projectUrl;
 
 const categoryArr = getCategoryArr(categories?.[0]);
 const categoryLink = localizedPath(buildCategoryPath(categoryArr), locale);
@@ -84,7 +100,9 @@ const pageStatsConfig = createArticleStatsConfig(href);
     !hideCover && (
       <a
         aria-label="post-link"
-        href={href}
+        href={isProject ? projectUrl : href}
+        target={isProject ? '_blank' : undefined}
+        rel={isProject ? 'noopener noreferrer' : undefined}
         style={lqipProps.style}
         class={cn(
           'md:clip-path-none relative h-46.5 max-h-46.5 w-[calc(50%-2rem)] overflow-hidden md:w-auto',
@@ -120,7 +138,7 @@ const pageStatsConfig = createArticleStatsConfig(href);
       fadeWidth={20}
     >
       {
-        categoryStr && (
+        !isProject && categoryStr && (
           <a href={categoryLink} class="flex-center hover:text-blue text-muted-foreground shrink-0 text-xs whitespace-nowrap transition duration-300">
             <Icon name="gg:flag" />
             {categoryStr}
@@ -136,20 +154,26 @@ const pageStatsConfig = createArticleStatsConfig(href);
             </p>
           ) : null
         }
-        <p class="flex-center gap-1 whitespace-nowrap">
-          <Icon name="fa6-solid:pen-nib" />
-          {t(locale, 'post.wordCount', { count: wordCount })}
-        </p>
-        <button
-          class="flex-center gap-1 whitespace-nowrap md:hidden"
-          title={t(locale, 'post.readingTimeTooltip', { time: readingTime })}
-          data-tooltip-placement="top"
-        >
-          <Icon name="fa6-solid:clock" />
-          {readingTime}
-        </button>
+        {
+          !isProject && (
+            <>
+              <p class="flex-center gap-1 whitespace-nowrap">
+                <Icon name="fa6-solid:pen-nib" />
+                {t(locale, 'post.wordCount', { count: wordCount })}
+              </p>
+              <button
+                class="flex-center gap-1 whitespace-nowrap md:hidden"
+                title={t(locale, 'post.readingTimeTooltip', { time: readingTime })}
+                data-tooltip-placement="top"
+              >
+                <Icon name="fa6-solid:clock" />
+                {readingTime}
+              </button>
+            </>
+          )
+        }
 
-        {pageStatsConfig && (
+        {!isProject && pageStatsConfig && (
           <span class="flex-center gap-1 whitespace-nowrap">
             <Icon name="ri:eye-line" class="h-4 w-4" />
             <UmamiPVSpan client:visible statsConfig={pageStatsConfig} />
@@ -161,7 +185,7 @@ const pageStatsConfig = createArticleStatsConfig(href);
     </ScrollableRow>
     <div class={cn('mt-1 flex flex-col space-y-1.5 p-0', getStaggerPadding(1), 'md:pl-0 md:pr-0')}>
       <div class="flex items-center gap-2">
-        <a href={href} aria-label="post-link" class="min-w-0 flex-1"
+        <a href={isProject ? projectUrl : href} aria-label="post-link" class="min-w-0 flex-1" target={isProject ? '_blank' : undefined} rel={isProject ? 'noopener noreferrer' : undefined}
           ><h2 class="text-primary hover:text-blue line-clamp-1 truncate text-xl font-bold transition-colors duration-300">
             {title}
           </h2>
@@ -195,7 +219,7 @@ const pageStatsConfig = createArticleStatsConfig(href);
       {postDescription}
     </p>
     {
-      showTags && tags?.length && (
+      !isProject && showTags && tags?.length && (
         <ScrollableRow
           client:visible
           className={cn(
@@ -221,25 +245,53 @@ const pageStatsConfig = createArticleStatsConfig(href);
         </ScrollableRow>
       )
     }
-    <a
-      href={href}
-      aria-label="more info"
-      class={cn('absolute -bottom-1', hideCover ? '-right-1' : leftClip ? '-right-1' : '-left-1', 'md:left-auto md:-right-1')}
-    >
-      <Button
-        className={cn(
-          'bg-gradient-shoka-button rounded-2xl transition-all hover:translate-y-1 hover:scale-105 md:h-7 md:px-2 md:py-1 md:text-xs',
-          hideCover
-            ? 'rounded-se-none rounded-es-none hover:translate-x-1'
-            : leftClip
-              ? 'rounded-se-none rounded-es-none hover:translate-x-1'
-              : 'rounded-ss-none rounded-ee-none hover:-translate-x-1',
-          'md:rounded-ss-2xl md:rounded-se-none md:rounded-ee-2xl md:rounded-es-none md:hover:translate-x-1',
-        )}
+    <div class={cn('absolute -bottom-1 flex gap-1', hideCover ? '-right-1' : leftClip ? '-right-1' : '-left-1', 'md:left-auto md:-right-1')}>
+      {
+        isProject && liveUrl && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="live demo"
+          >
+            <Button
+              className={cn(
+                'rounded-2xl transition-all hover:translate-y-1 hover:scale-105 md:h-7 md:px-2 md:py-1 md:text-xs',
+                'bg-primary hover:bg-primary/80 text-primary-foreground',
+                hideCover
+                  ? 'rounded-se-none rounded-es-none hover:translate-x-1'
+                  : leftClip
+                    ? 'rounded-se-none rounded-es-none hover:translate-x-1'
+                    : 'rounded-ss-none rounded-ee-none hover:-translate-x-1',
+                'md:rounded-ss-2xl md:rounded-se-none md:rounded-ee-2xl md:rounded-es-none md:hover:translate-x-1',
+              )}
+            >
+              Live Demo
+            </Button>
+          </a>
+        )
+      }
+      <a
+        href={isProject ? projectUrl : href}
+        target={isProject ? '_blank' : undefined}
+        rel={isProject ? 'noopener noreferrer' : undefined}
+        aria-label="more info"
       >
-        more...
-      </Button>
-    </a>
+        <Button
+          className={cn(
+            'bg-gradient-shoka-button rounded-2xl transition-all hover:translate-y-1 hover:scale-105 md:h-7 md:px-2 md:py-1 md:text-xs',
+            hideCover
+              ? 'rounded-se-none rounded-es-none hover:translate-x-1'
+              : leftClip
+                ? 'rounded-se-none rounded-es-none hover:translate-x-1'
+                : 'rounded-ss-none rounded-ee-none hover:-translate-x-1',
+            'md:rounded-ss-2xl md:rounded-se-none md:rounded-ee-2xl md:rounded-es-none md:hover:translate-x-1',
+          )}
+        >
+          more...
+        </Button>
+      </a>
+    </div>
   </div>
 </div>
 
@@ -251,6 +303,6 @@ const pageStatsConfig = createArticleStatsConfig(href);
   }
 
   :global(html.christmas.dark) .post-item-card {
-    background-color: #1a1512;
+    background-color: #fff0f3;
   }
 </style>

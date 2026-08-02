@@ -27,7 +27,12 @@
 
   body {
     overscroll-behavior-y: none;
-    background: linear-gradient(to top, var(--gradient-bg-end) 0, var(--gradient-bg-start) 30%) no-repeat bottom;
+    background: linear-gradient(
+        to top,
+        var(--gradient-bg-end) 0,
+        var(--gradient-bg-start) 30%
+      )
+      no-repeat bottom;
     scroll-behavior: smooth;
     letter-spacing: 0.02em;
     color: hsl(var(--foreground));
@@ -39,7 +44,15 @@
   h4,
   h5,
   h6 {
-    font-family: "寒蝉全圆体", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family:
+      "寒蝉全圆体",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif;
     letter-spacing: 0.02em;
   }
 
@@ -49,16 +62,37 @@
 
   /* Japanese pages: use Gen Jyuu Gothic P for correct JIS glyphs (fix #113) */
   :lang(ja) {
-    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family:
+      "Gen Jyuu Gothic P",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif;
   }
 
   :lang(ja) :is(h1, h2, h3, h4, h5, h6) {
-    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family:
+      "Gen Jyuu Gothic P",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif;
   }
 
   html {
     scrollbar-gutter: stable;
-    background: linear-gradient(to top, var(--gradient-bg-end) 0, var(--gradient-bg-start) 30%) no-repeat bottom;
+    background: linear-gradient(
+        to top,
+        var(--gradient-bg-end) 0,
+        var(--gradient-bg-start) 30%
+      )
+      no-repeat bottom;
     overflow: auto;
   }
 
@@ -144,5 +178,5 @@
 }
 
 .dark .logo-text {
-  color: #ed788c;
+  color: #e91e63;
 }

@@ -39,25 +39,27 @@ export async function getCategoryList(locale?: string): Promise<CategoryListResu
         continue;
       }
 
-      const firstCategory = categories[0];
-      if (Array.isArray(firstCategory)) {
-        // categories[0] = ['笔记', '算法']
-        if (!firstCategory.length) continue;
+      // Process ALL category entries, not just categories[0]
+      for (const cat of categories) {
+        if (Array.isArray(cat)) {
+          // Nested format: ['笔记', '算法']
+          if (!cat.length) continue;
 
-        for (let j = 0; j < firstCategory.length; ++j) {
-          const name = firstCategory[j];
-          countMap[name] = (countMap[name] || 0) + 1;
-          if (j === 0) {
-            addCategoryRecursively(resCategories, [], name);
-          } else {
-            const parentNames = firstCategory.slice(0, j);
-            addCategoryRecursively(resCategories, parentNames, name);
+          for (let j = 0; j < cat.length; ++j) {
+            const name = cat[j];
+            countMap[name] = (countMap[name] || 0) + 1;
+            if (j === 0) {
+              addCategoryRecursively(resCategories, [], name);
+            } else {
+              const parentNames = cat.slice(0, j);
+              addCategoryRecursively(resCategories, parentNames, name);
+            }
           }
+        } else if (typeof cat === 'string') {
+          // Flat format: '工具'
+          countMap[cat] = (countMap[cat] || 0) + 1;
+          addCategoryRecursively(resCategories, [], cat);
         }
-      } else if (typeof firstCategory === 'string') {
-        // categories[0] = '工具'
-        countMap[firstCategory] = (countMap[firstCategory] || 0) + 1;
-        addCategoryRecursively(resCategories, [], firstCategory);
       }
     }
 

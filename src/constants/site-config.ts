@@ -12,6 +12,7 @@ import type {
   I18nConfig,
   RouterItem,
   SiteBasicConfig,
+  WishlistConfig,
 } from '@lib/config/types';
 import { DEFAULT_TIMEZONE, isValidTimezone } from '@lib/timezone';
 import { createUmamiStatsConfig } from '@lib/umami-stats';
@@ -220,7 +221,29 @@ export const seoConfig = {
   url: siteConfig.site,
 };
 
-const BUILT_IN_COVERS = Array.from({ length: 21 }, (_, i) => `/img/cover/${i + 1}.webp`);
+const BUILT_IN_COVERS = [
+  '/img/whimsical_images/download.jpg',
+  '/img/whimsical_images/image-2.jpg',
+  '/img/whimsical_images/image-3.jpg',
+  '/img/whimsical_images/image-4.jpg',
+  '/img/whimsical_images/image-5.jpg',
+  '/img/whimsical_images/image-6.jpg',
+  '/img/whimsical_images/image-7.jpg',
+  '/img/whimsical_images/image-8.jpg',
+  '/img/whimsical_images/image-9.jpg',
+  '/img/whimsical_images/image-10.jpg',
+  '/img/whimsical_images/image-11.jpg',
+  '/img/whimsical_images/image-12.jpg',
+  '/img/whimsical_images/image-13.jpg',
+  '/img/whimsical_images/image-14.jpg',
+  '/img/whimsical_images/image-15.jpg',
+  '/img/whimsical_images/image-16.jpg',
+  '/img/whimsical_images/iamge-17.jpg',
+  '/img/whimsical_images/image-18.jpg',
+  '/img/whimsical_images/image-19.jpg',
+  '/img/whimsical_images/image-20.jpg',
+  '/img/whimsical_images/image-21.jpg',
+];
 export const defaultCoverList = yamlConfig?.defaultCoverList?.length ? yamlConfig.defaultCoverList : BUILT_IN_COVERS;
 
 // Analytics config — reuses AnalyticsConfig from config/types.ts
@@ -309,7 +332,11 @@ export const christmasConfig: ChristmasConfig = yamlConfig.christmas || {
 };
 
 // Map YAML bgm config
-export const bgmConfig: { enabled: boolean; metingApi?: string; audio: BgmAudioGroup[] } = {
+export const bgmConfig: {
+  enabled: boolean;
+  metingApi?: string;
+  audio: BgmAudioGroup[];
+} = {
   enabled: yamlConfig.bgm?.enabled ?? (yamlConfig.bgm?.audio?.length ?? 0) > 0,
   metingApi: yamlConfig.bgm?.metingApi,
   audio: yamlConfig.bgm?.audio ?? [],
@@ -317,6 +344,9 @@ export const bgmConfig: { enabled: boolean; metingApi?: string; audio: BgmAudioG
 
 // Bangumi media tracking config — null when disabled (section commented out in YAML)
 export const bangumiConfig: BangumiConfig | null = yamlConfig.bangumi ?? null;
+
+// Wishlist config — null when disabled (section commented out in YAML)
+export const wishlistConfig: WishlistConfig | null = yamlConfig.wishlist ?? null;
 
 /** Validated opt-in moments configuration. Disabled when the YAML section is absent. */
 export const momentsConfig = normalizeMomentsConfig(yamlConfig.moments, {
@@ -327,18 +357,36 @@ export const momentsConfig = normalizeMomentsConfig(yamlConfig.moments, {
 
 const momentsRouters = resolveMomentsNavigation(yamlConfig.navigation ?? DEFAULT_ROUTERS, momentsConfig);
 
-// Navigation routers with resolved feature placeholders and auto-injected bangumi entry
-export const routers: RouterItem[] = bangumiConfig
-  ? [
-      ...momentsRouters,
+// Navigation routers with resolved feature placeholders and auto-injected bangumi/wishlist entry
+export const routers: RouterItem[] = (() => {
+  let result = momentsRouters;
+
+  if (wishlistConfig) {
+    result = [
+      ...result,
+      {
+        name: wishlistConfig.label,
+        nameKey: wishlistConfig.label ? undefined : 'nav.wishlist',
+        path: '/wishlist',
+        icon: wishlistConfig.icon ?? 'ri:heart-2-fill',
+      },
+    ];
+  }
+
+  if (bangumiConfig) {
+    result = [
+      ...result,
       {
         name: bangumiConfig.label,
         nameKey: bangumiConfig.label ? undefined : 'nav.bangumi',
         path: '/bangumi',
         icon: bangumiConfig.icon ?? 'ri:bilibili-fill',
       },
-    ]
-  : momentsRouters;
+    ];
+  }
+
+  return result;
+})();
 
 // Map YAML dev tools config with defaults (dev only)
 export const devConfig: DevConfig = {

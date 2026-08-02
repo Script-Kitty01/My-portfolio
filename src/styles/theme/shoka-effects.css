@@ -55,14 +55,22 @@ del.info {
 
 /* --- Mark (==text==) --- */
 mark {
-  background: linear-gradient(120deg, hsl(50 100% 70% / 0.3) 0%, hsl(50 100% 70% / 0.6) 100%);
+  background: linear-gradient(
+    120deg,
+    hsl(50 100% 70% / 0.3) 0%,
+    hsl(50 100% 70% / 0.6) 100%
+  );
   border-radius: 0.2em;
   padding: 0.1em 0.2em;
   color: inherit;
 }
 
 .dark mark {
-  background: linear-gradient(120deg, hsl(50 100% 50% / 0.2) 0%, hsl(50 100% 50% / 0.4) 100%);
+  background: linear-gradient(
+    120deg,
+    hsl(340 82% 58% / 0.15) 0%,
+    hsl(340 82% 58% / 0.3) 100%
+  );
 }
 
 /* --- Spoiler: hide content until spoilerjs web component registers --- */
@@ -75,7 +83,7 @@ spoiler-span:not(:defined) {
 }
 
 .dark spoiler-span:not(:defined) {
-  background-color: hsl(0 0% 80%);
+  background-color: hsl(340 30% 80%);
 }
 
 spoiler-span:not(:defined)[data-fallback-ready="true"] {
@@ -204,7 +212,8 @@ kbd {
   display: inline-block;
   padding: 0.15em 0.4em;
   font-size: 0.85em;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   line-height: 1.2;
   color: hsl(0 0% 30%);
   background: hsl(0 0% 97%);

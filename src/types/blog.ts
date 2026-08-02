@@ -28,6 +28,10 @@ export interface BlogSchema {
   password?: string;
   /** Keywords for SEO */
   keywords?: string[];
+  /** External project URL - when set, card title links here instead of post page */
+  projectUrl?: string;
+  /** Live demo URL for projects */
+  liveUrl?: string;
 }
 
 /**
@@ -76,4 +80,6 @@ export interface PostCardData {
   wordCount: number; // 预计算的字数
   readingTime: string; // 预计算的阅读时间
   postLocale?: string; // 文章的原始语言代码（用于 fallback 标记）
+  projectUrl?: string; // 外部项目链接
+  liveUrl?: string; // 在线演示链接
 }

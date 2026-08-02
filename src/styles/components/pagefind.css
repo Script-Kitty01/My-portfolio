@@ -19,12 +19,12 @@
 }
 
 .dark {
-  --pf-text: #e5e5e5;
-  --pf-text-secondary: #b7b7b7;
-  --pf-text-muted: #a0a0a0;
-  --pf-border: rgba(255, 255, 255, 0.15);
+  --pf-text: #5c2d3e;
+  --pf-text-secondary: #7a4a5a;
+  --pf-text-muted: #9a7a85;
+  --pf-border: rgba(233, 30, 99, 0.2);
   --pf-border-focus: hsl(var(--primary));
-  --pf-hover: rgba(255, 255, 255, 0.08);
+  --pf-hover: rgba(233, 30, 99, 0.06);
   --pf-mark: hsl(var(--primary));
 }
 

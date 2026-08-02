@@ -10,6 +10,7 @@ export const uiStrings: UIStrings = {
   // ── Navigation ──────────────────────────────────────────────
   'nav.home': 'Home',
   'nav.posts': 'Posts',
+  'nav.projects': 'Projects',
   'nav.categories': 'Categories',
   'nav.tags': 'Tags',
   'nav.archives': 'Archives',
@@ -18,6 +19,10 @@ export const uiStrings: UIStrings = {
   'nav.music': 'Music',
   'nav.weekly': 'Weekly',
   'nav.bangumi': 'Bangumi',
+  'nav.wishlist': 'Wishlist',
+  'nav.allProjects': 'All Projects',
+  'nav.aiMlProjects': 'AI & ML',
+  'nav.webDevProjects': 'Web Development',
 
   // ── Common ──────────────────────────────────────────────────
   'common.search': 'Search',
@@ -28,8 +33,8 @@ export const uiStrings: UIStrings = {
   'common.loading': 'Loading...',
   'common.noResults': 'No results found',
   'common.backToTop': 'Back to top',
-  'common.darkMode': 'Dark mode',
-  'common.lightMode': 'Light mode',
+  'common.darkMode': 'Cherry Pink',
+  'common.lightMode': 'Light',
   'common.toggleTheme': 'Toggle theme',
   'common.language': 'Language',
   'common.toc': 'Table of Contents',
@@ -40,9 +45,9 @@ export const uiStrings: UIStrings = {
   // ── Post ────────────────────────────────────────────────────
   'post.readMore': 'Read more',
   'post.totalPosts': '{count} posts',
-  'post.stickyPosts': 'Pinned Posts',
-  'post.postList': 'Posts',
-  'post.featuredCategories': 'Featured Categories',
+  'post.stickyPosts': 'Pinned Projects',
+  'post.postList': 'Projects',
+  'post.featuredCategories': 'Categories',
   'post.yearPosts': '{count} posts',
   'post.readingTime': '{time} min read',
   'post.wordCount': '{count} words',
@@ -389,6 +394,13 @@ export const uiStrings: UIStrings = {
   'bangumi.noItems': 'No collections',
   'bangumi.error': 'Failed to load, please try again',
   'bangumi.retry': 'Retry',
+  // ── Wishlist ───────────────────────────────────────────────
+  'wishlist.title': 'Wishlist',
+  'wishlist.description': "Things I'd love to have — feel free to make my day! 💝",
+  'wishlist.buyOnAmazon': 'Buy on Amazon',
+  'wishlist.viewFullWishlist': 'View Full Wishlist on Amazon',
+  'wishlist.empty': 'No items yet',
+  'wishlist.emptyHint': 'Check back later for new additions!',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',
