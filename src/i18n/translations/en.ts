@@ -203,7 +203,9 @@ export const uiStrings: UIStrings = {
   'floating.scrollToBottom': 'Scroll Bottom',
   'floating.toggleTheme': 'Toggle theme',
   'floating.christmas': 'Toggle Christmas effects',
-  'floating.bgm': 'Background music',
+  'floating.resume': 'Resume',
+  'floating.resumeWebDev': 'Web Dev Resume',
+  'floating.resumeAI': 'AI Resume',
   'floating.toggleToolbar': 'Toggle toolbar',
   'floating.settings': 'Settings',
 

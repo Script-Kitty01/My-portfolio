@@ -20,12 +20,12 @@ Hi! I'm **Aamira** — a passionate full-stack developer and AI engineer. I love
   <img src="https://skillicons.dev/icons?i=ts,react,nextjs,astro,tailwind,nodejs,python,pytorch,tensorflow,solidity,postgres,mongodb,docker,aws,vercel&perline=8" alt="Tech Stack" />
 </p>
 
-| **Frontend** | **Backend** | **AI/ML** | **Blockchain** | **DevOps** |
-|:---:|:---:|:---:|:---:|:---:|
-| TypeScript | Node.js | Python | Solidity | Docker |
-| React / Next.js | Express | PyTorch | Web3.js | AWS |
-| Astro | PostgreSQL | TensorFlow | Ethers.js | Vercel |
-| Tailwind CSS | MongoDB | Scikit-learn | Hardhat | GitHub Actions |
+|  **Frontend**   | **Backend** |  **AI/ML**   | **Blockchain** |   **DevOps**   |
+| :-------------: | :---------: | :----------: | :------------: | :------------: |
+|   TypeScript    |   Node.js   |    Python    |    Solidity    |     Docker     |
+| React / Next.js |   Express   |   PyTorch    |    Web3.js     |      AWS       |
+|      Astro      | PostgreSQL  |  TensorFlow  |   Ethers.js    |     Vercel     |
+|  Tailwind CSS   |   MongoDB   | Scikit-learn |    Hardhat     | GitHub Actions |
 
 ---
 
@@ -33,27 +33,27 @@ Hi! I'm **Aamira** — a passionate full-stack developer and AI engineer. I love
 
 ### 🤖 AI & Machine Learning
 
-| Project | Description | Links |
-|:---|:---|:---|
-| **Memory Agent** | Intelligent memory management system for AI agents — persistent context, knowledge retrieval & long-term memory. Built for Qwern Cloud Hackathon. | [GitHub](https://github.com/Script-Kitty01/qwern-cloud-hackathon-memory-agent.git) |
-| **Columbina** | AI-powered Endpoint Detection & Response (EDR) system with real-time threat detection, behavioral analysis & automated incident response. | [GitHub](https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git) |
-| **CryptoTrade** | Modern cryptocurrency trading platform with real-time market data, portfolio tracking & seamless trading. | [GitHub](https://github.com/Script-Kitty01/CryptoTrade) · [Live](https://crypto-trade-ebon.vercel.app/) |
-| **Token Router** | Decentralized token swapping & routing protocol for efficient cross-chain transfers. Built for AMD Hackathon. | [GitHub](https://github.com/Script-Kitty01/amd-hackathon/tree/aamira) |
+| Project          | Description                                                                                                                                       | Links                                                                                                   |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------ |
+| **Memory Agent** | Intelligent memory management system for AI agents — persistent context, knowledge retrieval & long-term memory. Built for Qwern Cloud Hackathon. | [GitHub](https://github.com/Script-Kitty01/qwern-cloud-hackathon-memory-agent.git)                      |
+| **Columbina**    | AI-powered Endpoint Detection & Response (EDR) system with real-time threat detection, behavioral analysis & automated incident response.         | [GitHub](https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git)                        |
+| **CryptoTrade**  | Modern cryptocurrency trading platform with real-time market data, portfolio tracking & seamless trading.                                         | [GitHub](https://github.com/Script-Kitty01/CryptoTrade) · [Live](https://crypto-trade-ebon.vercel.app/) |
+| **Token Router** | Decentralized token swapping & routing protocol for efficient cross-chain transfers. Built for AMD Hackathon.                                     | [GitHub](https://github.com/Script-Kitty01/amd-hackathon/tree/aamira)                                   |
 
 ### 🌐 Web Development
 
-| Project | Description | Links |
-|:---|:---|:---|
-| **Bankverse** | Modern digital banking platform with account management, transaction tracking & financial insights. | [GitHub](https://github.com/Script-Kitty01/bankverse.git) · [Live](https://bankverse-three.vercel.app/) |
-| **Bookwise** | Smart book discovery & reading management platform — find, organize & track your reading journey. | [Live](https://bookwise-jade.vercel.app/) |
-| **SAGAR Purchase AI** | AI-powered procurement & purchasing assistant streamlining workflows with smart automation. | [GitHub](https://github.com/Script-Kitty01/SAGAR-PURCHASE-AI-.git) |
+| Project               | Description                                                                                         | Links                                                                                                   |
+| :-------------------- | :-------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| **Bankverse**         | Modern digital banking platform with account management, transaction tracking & financial insights. | [GitHub](https://github.com/Script-Kitty01/bankverse.git) · [Live](https://bankverse-three.vercel.app/) |
+| **Bookwise**          | Smart book discovery & reading management platform — find, organize & track your reading journey.   | [Live](https://bookwise-jade.vercel.app/)                                                               |
+| **SAGAR Purchase AI** | AI-powered procurement & purchasing assistant streamlining workflows with smart automation.         | [GitHub](https://github.com/Script-Kitty01/SAGAR-PURCHASE-AI-.git)                                      |
 
 ### 🎮 More Projects
 
-| Project | Description | Links |
-|:---|:---|:---|
-| **PacMan Game** | Classic PacMan arcade game reimagined for the web with modern graphics & smooth animations. | [GitHub](https://github.com/Script-Kitty01/PacMan) |
-| **Decen** | Decentralized application platform for trustless, transparent & community-driven blockchain solutions. | [GitHub](https://github.com/Script-Kitty01/Decen.git) |
+| Project         | Description                                                                                            | Links                                                 |
+| :-------------- | :----------------------------------------------------------------------------------------------------- | :---------------------------------------------------- |
+| **PacMan Game** | Classic PacMan arcade game reimagined for the web with modern graphics & smooth animations.            | [GitHub](https://github.com/Script-Kitty01/PacMan)    |
+| **Decen**       | Decentralized application platform for trustless, transparent & community-driven blockchain solutions. | [GitHub](https://github.com/Script-Kitty01/Decen.git) |
 
 ---
 

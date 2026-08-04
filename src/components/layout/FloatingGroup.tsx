@@ -9,18 +9,17 @@
 
 import { LazyMotionProvider } from '@components/common/LazyMotionProvider';
 import { preloadSettingsPanel } from '@components/settings/SettingsPanel';
-import { bgmConfig, christmasConfig } from '@constants/site-config';
+import { christmasConfig } from '@constants/site-config';
 import { useIsMounted } from '@hooks/useIsMounted';
 import { useTranslation } from '@hooks/useTranslation';
 import { Icon } from '@iconify/react';
 import { cn } from '@lib/utils';
 import { useStore } from '@nanostores/react';
-import { $bgmPanelOpen, toggleBgmPanel } from '@store/bgm';
 import { christmasEnabled, disableChristmasCompletely, enableChristmas, initChristmasState } from '@store/christmas';
 import { $isDrawerOpen, $isSettingsOpen, toggleSettings } from '@store/modal';
-import { bgmWidgetEnabled, initSettings } from '@store/settings';
+import { initSettings } from '@store/settings';
 import { AnimatePresence, m } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface FloatingButtonProps {
   onClick: () => void;
@@ -41,7 +40,10 @@ function scrollToTop() {
 }
 
 function scrollToBottom() {
-  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  window.scrollTo({
+    top: document.documentElement.scrollHeight,
+    behavior: 'smooth',
+  });
 }
 
 function toggleChristmas() {
@@ -88,17 +90,30 @@ function FloatingButton({
 export default function FloatingGroup() {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(true);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const resumeRef = useRef<HTMLDivElement>(null);
   const isDrawerOpen = useStore($isDrawerOpen);
   const isChristmasEnabled = useStore(christmasEnabled);
-  const isBgmPanelOpen = useStore($bgmPanelOpen);
   const isSettingsOpen = useStore($isSettingsOpen);
-  const isBgmWidgetEnabled = useStore(bgmWidgetEnabled);
 
   // Initialize christmas & settings state on mount
   useEffect(() => {
     initChristmasState();
     initSettings();
   }, []);
+
+  // Close resume dropdown on outside click
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (resumeRef.current && !resumeRef.current.contains(e.target as Node)) {
+        setIsResumeOpen(false);
+      }
+    }
+    if (isResumeOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isResumeOpen]);
 
   const toggleExpand = () => setIsExpanded((prev) => !prev);
 
@@ -130,11 +145,47 @@ export default function FloatingGroup() {
                   <Icon icon={isChristmasEnabled ? 'ri:snowy-fill' : 'ri:snowy-line'} className="h-5 w-5" />
                 </FloatingButton>
               )}
-              {bgmConfig.enabled && bgmConfig.audio.length > 0 && isBgmWidgetEnabled && (
-                <FloatingButton onClick={toggleBgmPanel} ariaLabel={t('floating.bgm')} title={t('floating.bgm')} dataBgmToggle>
-                  <Icon icon={isBgmPanelOpen ? 'ri:music-2-fill' : 'ri:music-2-line'} className="h-5 w-5" />
+              <div ref={resumeRef} className="relative">
+                <FloatingButton
+                  onClick={() => setIsResumeOpen((prev) => !prev)}
+                  ariaLabel={t('floating.resume')}
+                  title={t('floating.resume')}
+                >
+                  <Icon icon={isResumeOpen ? 'ri:file-user-fill' : 'ri:file-user-line'} className="h-5 w-5" />
                 </FloatingButton>
-              )}
+                <AnimatePresence>
+                  {isResumeOpen && (
+                    <m.div
+                      className="absolute right-0 bottom-full mb-2 flex min-w-45 flex-col gap-1 rounded-lg border border-border bg-background/95 p-1.5 shadow-lg backdrop-blur-sm"
+                      initial={{ opacity: 0, scale: 0.9, y: 8 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.9, y: 8 }}
+                      transition={{ duration: 0.15, ease: 'easeOut' }}
+                    >
+                      <a
+                        href="/resumes/Aamira_web_dev_resume - Copy.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-primary text-sm transition-colors hover:bg-accent"
+                        onClick={() => setIsResumeOpen(false)}
+                      >
+                        <Icon icon="ri:code-s-slash-line" className="h-4 w-4 shrink-0" />
+                        {t('floating.resumeWebDev')}
+                      </a>
+                      <a
+                        href="/resumes/Aamira_ai_resume.1.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-primary text-sm transition-colors hover:bg-accent"
+                        onClick={() => setIsResumeOpen(false)}
+                      >
+                        <Icon icon="ri:robot-2-line" className="h-4 w-4 shrink-0" />
+                        {t('floating.resumeAI')}
+                      </a>
+                    </m.div>
+                  )}
+                </AnimatePresence>
+              </div>
               <FloatingButton
                 onClick={toggleSettings}
                 ariaLabel={t('floating.settings')}

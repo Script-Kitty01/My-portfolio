@@ -203,7 +203,9 @@ export const uiStrings: UIStrings = {
   'floating.scrollToBottom': '下にスクロール',
   'floating.toggleTheme': 'テーマを切り替え',
   'floating.christmas': 'クリスマスエフェクトに切り替え',
-  'floating.bgm': 'BGM',
+  'floating.resume': '履歴書',
+  'floating.resumeWebDev': 'Web開発 履歴書',
+  'floating.resumeAI': 'AI 履歴書',
   'floating.toggleToolbar': 'ツールバーを切り替え',
   'floating.settings': '設定',
 

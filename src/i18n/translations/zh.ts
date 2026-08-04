@@ -202,7 +202,9 @@ export const uiStrings = {
   'floating.scrollToBottom': '滚到底部',
   'floating.toggleTheme': '切换主题',
   'floating.christmas': '切换圣诞特效',
-  'floating.bgm': '背景音乐',
+  'floating.resume': '简历',
+  'floating.resumeWebDev': 'Web 开发简历',
+  'floating.resumeAI': 'AI 简历',
   'floating.toggleToolbar': '展开/收起工具栏',
   'floating.settings': '设置',
 
