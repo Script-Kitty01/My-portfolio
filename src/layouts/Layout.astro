@@ -33,8 +33,7 @@ import ChristmasEffects from '@components/christmas/ChristmasEffects.astro';
 import FloatingGroup from '@components/layout/FloatingGroup';
 import Header from '@components/layout/Header.astro';
 import MobileDrawer from '@components/layout/MobileDrawer.astro';
-import SearchDialog from '@components/layout/SearchDialog';
-import SearchPortal from '@components/layout/SearchPortal.astro';
+
 import CodeBlockFullscreen from '@components/markdown/CodeBlockFullscreen';
 import DiagramFullscreen from '@components/markdown/DiagramFullscreen';
 import ImageLightbox from '@components/markdown/ImageLightbox';
@@ -400,8 +399,7 @@ const keywords = keywordsOverride || siteConfig.keywords || [siteConfig.title];
       <FloatingGroup client:only="react" />
       <SettingsPanel client:idle />
       <MobileDrawer type={siderType} post={post} />
-      <SearchDialog client:idle />
-      <SearchPortal />
+
       <CodeBlockFullscreen client:idle />
       <DiagramFullscreen client:idle />
       <ImageLightbox client:idle />

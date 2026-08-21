@@ -10,7 +10,7 @@ import type { MessageContextReference, PublicMedia, PublicMessage } from '@coszo
 import type { NormalizedMomentsConfig, ResolvedMomentsChannel } from '@lib/config/moments';
 import { displayDate } from '@lib/date';
 import { getKoharuClient } from './runtime';
-import { channelPath, messagePath, searchPath } from './urls';
+import { channelPath, messagePath } from './urls';
 
 function escapeHtml(value: string): string {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -41,7 +41,7 @@ function toTags(config: NormalizedMomentsConfig, plainText?: string): MomentTagV
     const key = label.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
-    tags.push({ label: `#${label}`, href: searchPath(config, { query: `#${label}` }) });
+    tags.push({ label: `#${label}`, href: '#' });
     if (tags.length >= MAX_TAGS) break;
   }
   return tags;

@@ -14,7 +14,6 @@ function canonicalRoutes(prefix: string): InjectedRoute[] {
   const pages = './src/features/moments/pages';
   return [
     route(prefix, `${pages}/index.astro`),
-    route(`${prefix}/search`, `${pages}/search.astro`),
     route(`${prefix}/rss.xml`, `${pages}/global-rss.ts`),
     route(`${prefix}/[channel]`, `${pages}/channel.astro`),
     route(`${prefix}/[channel]/rss.xml`, `${pages}/channel-rss.ts`),
@@ -26,7 +25,6 @@ function aliasRoutes(config: NormalizedMomentsConfig): InjectedRoute[] {
   const redirect = './src/features/moments/pages/redirect.ts';
   const paths = config.pathAliases.flatMap((prefix) => [
     route(prefix, redirect),
-    route(`${prefix}/search`, redirect),
     route(`${prefix}/rss.xml`, redirect),
     route(`${prefix}/[channel]`, redirect),
     route(`${prefix}/[channel]/rss.xml`, redirect),

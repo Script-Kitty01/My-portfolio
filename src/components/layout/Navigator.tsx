@@ -16,7 +16,6 @@ import { memo, useEffect, useRef } from 'react';
 import { defaultLocale, localizedPath, resolveNavName, stripLocaleFromPath } from '@/i18n';
 import DropdownNav from './DropdownNav';
 import LanguageSwitcher from './LanguageSwitcher';
-import { SearchTrigger } from './SearchDialog';
 
 interface NavigatorProps {
   currentPath: string;
@@ -123,7 +122,6 @@ const Navigator = memo(function Navigator({ currentPath, locale = defaultLocale 
       </div>
 
       <div className="ml-auto flex items-center gap-2">
-        {strippedPath !== '/' && <SearchTrigger />}
         <div className="tablet:hidden flex-center">
           <LanguageSwitcher locale={locale} />
         </div>

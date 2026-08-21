@@ -44,7 +44,7 @@ export interface ImageLightboxData {
   currentIndex: number;
 }
 
-export type ModalType = 'drawer' | 'search' | 'codeFullscreen' | 'diagramFullscreen' | 'imageLightbox' | 'settings' | null;
+export type ModalType = 'drawer' | 'codeFullscreen' | 'diagramFullscreen' | 'imageLightbox' | 'settings' | null;
 
 export interface ModalState {
   type: ModalType;
@@ -58,7 +58,7 @@ export const $activeModal = atom<ModalState>({ type: null });
 
 // Computed helpers for convenience
 export const $isDrawerOpen = computed($activeModal, (m) => m.type === 'drawer');
-export const $isSearchOpen = computed($activeModal, (m) => m.type === 'search');
+
 export const $codeFullscreenData = computed($activeModal, (m) =>
   m.type === 'codeFullscreen' ? (m.data as CodeBlockData) : null,
 );
@@ -117,13 +117,6 @@ export function toggleModal(type: ModalType): void {
 export const openDrawer = () => openModal('drawer');
 export const closeDrawer = () => closeModal();
 export const toggleDrawer = () => toggleModal('drawer');
-
-/** @deprecated Use `openModal('search')`. */
-export const openSearch = () => openModal('search');
-/** @deprecated Use `closeModal()`. */
-export const closeSearch = () => closeModal();
-/** @deprecated Use `toggleModal('search')`. */
-export const toggleSearch = () => toggleModal('search');
 
 export const toggleSettings = () => toggleModal('settings');
 
