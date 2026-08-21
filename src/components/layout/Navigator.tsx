@@ -123,7 +123,7 @@ const Navigator = memo(function Navigator({ currentPath, locale = defaultLocale 
       </div>
 
       <div className="ml-auto flex items-center gap-2">
-        <SearchTrigger />
+        {strippedPath !== '/' && <SearchTrigger />}
         <div className="tablet:hidden flex-center">
           <LanguageSwitcher locale={locale} />
         </div>

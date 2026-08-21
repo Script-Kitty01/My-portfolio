@@ -85,6 +85,7 @@ const decorImages = [
   '/img/whimsical_images/image-7.jpg',
   '/img/whimsical_images/image-12.jpg',
   '/img/whimsical_images/image-18.jpg',
+  '/img/whimsical_images/image-10.jpg',
 ];
 ---
 
@@ -98,24 +99,30 @@ const decorImages = [
       <!-- ═══════════════════════════════════════════════════════
            SUMMARY CARD
            ═══════════════════════════════════════════════════════ -->
-      <div class="shadow-card bg-gradient-start relative overflow-hidden rounded-2xl p-6">
-        <!-- Decorative corner image -->
+      <div class="about-intro shadow-card bg-gradient-start relative overflow-hidden rounded-2xl p-6">
+        <span class="about-sparkle about-sparkle-one" aria-hidden="true">✦</span>
+        <span class="about-sparkle about-sparkle-two" aria-hidden="true">♡</span>
         <img
           src={decorImages[0]}
           alt=""
-          class="absolute top-3 right-3 h-12 w-12 rounded-full object-cover opacity-40"
+          class="absolute top-3 right-3 h-14 w-14 rounded-full object-cover opacity-50"
           loading="lazy"
           aria-hidden="true"
         />
         <div class="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
-          <img
-            src={siteConfig.avatar ?? '/img/avatar.webp'}
-            alt="Aamira"
-            class="h-24 w-24 rounded-full object-cover shadow-card"
-            loading="eager"
-          />
+          <div class="about-polaroid shrink-0">
+            <span class="text-primary text-xs font-semibold tracking-wider">✦ hello, internet ✦</span>
+            <img
+              src={siteConfig.avatar ?? '/img/avatar.webp'}
+              alt="Aamira"
+              class="h-24 w-24 rounded-full object-cover shadow-card"
+              loading="eager"
+            />
+            <span class="text-muted-foreground text-xs">coffee · code · curiosity</span>
+          </div>
           <div class="flex-1 text-center sm:text-left">
-            <h2 class="text-2xl font-bold">Hi, I'm Aamira 👋</h2>
+            <p class="text-primary mb-1 text-sm font-semibold tracking-wider">about me ♡</p>
+            <h2 class="text-2xl font-bold">Hi, I'm Aamira <span class="text-primary">✦</span></h2>
             <p class="text-muted-foreground mt-1 text-lg font-medium">
               Full-Stack Developer & AI Engineer
             </p>
@@ -124,9 +131,39 @@ const decorImages = [
               Passionate about clean, performant software that solves real problems.
               My work spans responsive frontends, robust backends, and AI/ML integration.
             </p>
-            <blockquote class="border-primary/30 text-muted-foreground mt-3 border-l-3 pl-4 italic">
-              Build things that matter. Ship fast. Learn constantly.
-            </blockquote>
+            <p class="text-muted-foreground mt-3 leading-relaxed">
+              I like making useful things feel a little more magical. Usually that means clean systems, thoughtful interfaces,
+              and one extra polish pass.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="shadow-card bg-gradient-start rounded-xl p-5">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="text-primary text-lg">♡</span>
+            <h2 class="font-bold">currently</h2>
+          </div>
+          <dl class="text-muted-foreground grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm">
+            <dt class="text-primary font-semibold">building →</dt><dd>Columbina</dd>
+            <dt class="text-primary font-semibold">learning →</dt><dd>systems + AI</dd>
+            <dt class="text-primary font-semibold">obsessed with →</dt><dd>pretty, useful interfaces</dd>
+            <dt class="text-primary font-semibold">status →</dt><dd>probably debugging</dd>
+          </dl>
+        </div>
+        <div class="shadow-card bg-gradient-start relative overflow-hidden rounded-xl p-5">
+          <img src={decorImages[4]} alt="" class="absolute right-3 bottom-3 h-16 w-16 rounded-full object-cover opacity-40" loading="lazy" aria-hidden="true" />
+          <div class="relative z-1">
+            <div class="mb-3 flex items-center gap-2">
+              <span class="text-primary text-lg">✦</span>
+              <h2 class="font-bold">a few things about me</h2>
+            </div>
+            <ul class="text-muted-foreground space-y-2 text-sm">
+              <li>♡ I care an unreasonable amount about UI polish.</li>
+              <li>♡ I like building systems that are slightly over-engineered.</li>
+              <li>♡ If I can automate it, I probably will.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -143,7 +180,10 @@ const decorImages = [
             loading="lazy"
             aria-hidden="true"
           />
-          <h2 class="text-xl font-bold">Tech Stack</h2>
+          <div>
+            <p class="text-primary text-xs font-semibold tracking-wider">♡ my little toolkit</p>
+            <h2 class="text-xl font-bold">Tech Stack</h2>
+          </div>
         </div>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => (
@@ -154,13 +194,43 @@ const decorImages = [
               </div>
               <div class="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <span class="bg-primary/10 text-primary rounded-full px-3 py-1 text-sm font-medium">
+                  <button
+                    type="button"
+                    class="bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full px-3 py-1 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    data-skill={skill}
+                    aria-controls="skill-detail-panel"
+                    aria-pressed="false"
+                  >
                     {skill}
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>
           ))}
+        </div>
+        <div id="skill-detail-panel" class="shadow-card bg-gradient-start relative mt-4 overflow-hidden rounded-xl p-5" aria-live="polite">
+          <img
+            src={decorImages[4]}
+            alt=""
+            class="absolute right-4 bottom-4 h-16 w-16 rounded-full object-cover opacity-35"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <p class="text-primary text-sm font-semibold" data-skill-category>Pick a technology</p>
+          <h3 class="mt-1 text-lg font-bold" data-skill-name>See how I use my tools</h3>
+          <p class="text-muted-foreground relative z-1 mt-2 max-w-2xl text-sm leading-relaxed" data-skill-summary>
+            Tap a technology above to see where it fits into my work.
+          </p>
+          <a
+            class="text-primary relative z-1 mt-3 inline-flex items-center gap-1 text-sm font-semibold transition-transform hover:translate-x-1"
+            data-skill-project-link
+            href="https://github.com/Script-Kitty01/newportfolio2026"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-skill-project>Explore Portfolio 2026</span>
+            <Icon name="ri:arrow-right-line" class="size-4" />
+          </a>
         </div>
       </div>
 
@@ -184,11 +254,17 @@ const decorImages = [
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              class="shadow-card bg-gradient-start group block rounded-xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-darker"
+              class:list={[
+                'shadow-card bg-gradient-start group block rounded-xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-darker',
+                project.name === 'Columbina' && 'featured-project sm:col-span-2',
+              ]}
             >
               <div class="mb-2 flex items-center gap-2">
                 <Icon name={project.icon} class="text-primary size-5 transition-transform duration-300 group-hover:scale-110" />
-                <h3 class="font-semibold text-lg group-hover:text-primary transition-colors">{project.name}</h3>
+                <div>
+                  {project.name === 'Columbina' && <p class="text-primary text-xs font-semibold tracking-wider">✦ my main quest</p>}
+                  <h3 class="font-semibold text-lg group-hover:text-primary transition-colors">{project.name}</h3>
+                </div>
               </div>
               <p class="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
               <div class="text-primary mt-3 flex items-center gap-1 text-sm font-medium">
@@ -240,3 +316,152 @@ const decorImages = [
     </div>
   </TwoColumnLayout>
 </Layout>
+
+<script>
+  const skillDetails: Record<string, { category: string; summary: string; project: string; projectLink: string }> = {
+    TypeScript: {
+      category: 'Frontend',
+      summary: 'My go-to language for keeping full-stack features predictable and maintainable.',
+      project: 'Explore Portfolio 2026',
+      projectLink: 'https://github.com/Script-Kitty01/newportfolio2026',
+    },
+    React: {
+      category: 'Frontend',
+      summary: 'I use React for focused interactive islands inside otherwise fast Astro pages.',
+      project: 'Explore Portfolio 2026',
+      projectLink: 'https://github.com/Script-Kitty01/newportfolio2026',
+    },
+    Astro: {
+      category: 'Frontend',
+      summary: 'The foundation of this portfolio: content-first pages with JavaScript only where it helps.',
+      project: 'Explore Portfolio 2026',
+      projectLink: 'https://github.com/Script-Kitty01/newportfolio2026',
+    },
+    'Tailwind CSS': {
+      category: 'Frontend',
+      summary: 'I use utility-first styling to build expressive interfaces without losing responsive control.',
+      project: 'Explore Portfolio 2026',
+      projectLink: 'https://github.com/Script-Kitty01/newportfolio2026',
+    },
+    'Node.js': {
+      category: 'Backend',
+      summary: 'My choice for APIs, tooling, and the glue that connects product features together.',
+      project: 'Explore Columbina',
+      projectLink: 'https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git',
+    },
+    Python: {
+      category: 'Backend',
+      summary: 'I use Python for backend services, automation, and practical AI experiments.',
+      project: 'Explore Columbina',
+      projectLink: 'https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git',
+    },
+    FastAPI: {
+      category: 'Backend',
+      summary: 'A fast, typed way for my Python systems to expose clean, useful APIs.',
+      project: 'Explore Columbina',
+      projectLink: 'https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git',
+    },
+    TensorFlow: {
+      category: 'AI / ML',
+      summary: 'Used for turning experiments into models that can support real application workflows.',
+      project: 'Explore Columbina',
+      projectLink: 'https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git',
+    },
+    Docker: {
+      category: 'DevOps',
+      summary: 'I use containers to make local development and deployment behave more consistently.',
+      project: 'Explore Columbina',
+      projectLink: 'https://github.com/Script-Kitty01/columbina--ai-powered-edr-system.git',
+    },
+    'GitHub Actions': {
+      category: 'DevOps',
+      summary: 'Automation for checks and delivery, so small improvements can ship with confidence.',
+      project: 'Explore Portfolio 2026',
+      projectLink: 'https://github.com/Script-Kitty01/newportfolio2026',
+    },
+    Git: {
+      category: 'Tools',
+      summary: 'The everyday tool behind experiments, collaboration, and keeping a clean project history.',
+      project: 'Explore Portfolio 2026',
+      projectLink: 'https://github.com/Script-Kitty01/newportfolio2026',
+    },
+  };
+
+  const skillCategoryByName: Record<string, string[]> = {
+    Frontend: ['TypeScript', 'React', 'Next.js', 'Astro', 'Tailwind CSS', 'HTML/CSS'],
+    Backend: ['Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'REST APIs', 'GraphQL'],
+    'AI / ML': ['TensorFlow', 'LangChain', 'OpenAI APIs', 'RAG', 'Prompt Engineering', 'Vector DBs'],
+    DevOps: ['Docker', 'GitHub Actions', 'Vercel', 'Cloudflare', 'CI/CD', 'Linux'],
+    Tools: ['VS Code', 'Git', 'Figma', 'Notion', 'Postman', 'pnpm'],
+  };
+
+  document.querySelectorAll('[data-skill]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const skill = button.getAttribute('data-skill');
+      if (!skill) return;
+
+      const detail = skillDetails[skill] ?? {
+        category: Object.entries(skillCategoryByName).find(([, skills]) => skills.includes(skill))?.[0] ?? 'Tech Stack',
+        summary: `${skill} is part of the toolkit I use to turn ideas into working software.`,
+        project: 'Explore Portfolio 2026',
+        projectLink: 'https://github.com/Script-Kitty01/newportfolio2026',
+      };
+
+      const categoryElement = document.querySelector('[data-skill-category]');
+      const nameElement = document.querySelector('[data-skill-name]');
+      const summaryElement = document.querySelector('[data-skill-summary]');
+      const projectElement = document.querySelector('[data-skill-project]');
+      const projectLinkElement = document.querySelector('[data-skill-project-link]');
+      if (!categoryElement || !nameElement || !summaryElement || !projectElement || !projectLinkElement) return;
+
+      categoryElement.textContent = detail.category;
+      nameElement.textContent = skill;
+      summaryElement.textContent = detail.summary;
+      projectElement.textContent = detail.project;
+      projectLinkElement.setAttribute('href', detail.projectLink);
+      document.querySelectorAll('[data-skill]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    });
+  });
+</script>
+
+<style>
+  .about-intro {
+    background-image: radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--color-primary) 12%, transparent) 0 2px, transparent 3px);
+    background-size: 18px 18px;
+  }
+
+  .about-polaroid {
+    display: flex;
+    width: 11rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-background) 72%, white);
+    padding: 0.8rem 0.8rem 0.9rem;
+    box-shadow: 0 8px 0 color-mix(in srgb, var(--color-primary) 12%, transparent);
+    transform: rotate(-2deg);
+  }
+
+  .about-sparkle {
+    position: absolute;
+    color: var(--color-primary);
+    animation: about-float 5s ease-in-out infinite;
+  }
+
+  .about-sparkle-one { top: 4.5rem; left: 45%; }
+  .about-sparkle-two { right: 5rem; bottom: 2rem; animation-delay: -2s; }
+
+  .featured-project {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 45%), var(--color-background);
+  }
+
+  @keyframes about-float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-5px) rotate(8deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-sparkle { animation: none; }
+  }
+</style>
