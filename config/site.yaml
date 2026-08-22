@@ -16,11 +16,11 @@ site:
   subtitle: FULL STACK AND AI DEV
   name: Aamira
   description: Full-Stack Developer & AI Engineer — building modern web applications and intelligent systems.
-  avatar: /img/avatar.webp
+  avatar: /img/kuuhenki.png
   showLogo: true
   author: Aamira
   url: https://aamira.dev
-  defaultOgImage: /img/avatar.webp
+  defaultOgImage: /img/kuuhenki.png
   startYear: 2026
   timezone: America/New_York
   keywords:
