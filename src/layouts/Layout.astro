@@ -38,6 +38,7 @@ import CodeBlockFullscreen from '@components/markdown/CodeBlockFullscreen';
 import DiagramFullscreen from '@components/markdown/DiagramFullscreen';
 import ImageLightbox from '@components/markdown/ImageLightbox';
 import SettingsPanel from '@components/settings/SettingsPanel';
+import CustomCursor from '@components/ui/CustomCursor';
 import { Toaster } from '@components/ui/sonner';
 import { bgmConfig, christmasConfig, seoConfig, siteConfig } from '@constants/site-config';
 import { getOgImageUrl } from '@lib/seo/og-image';
@@ -405,6 +406,7 @@ const keywords = keywordsOverride || siteConfig.keywords || [siteConfig.title];
       <ImageLightbox client:idle />
       <Toaster client:idle />
       <AnnouncementProvider />
+      <CustomCursor client:only="react" />
     </div>
   </body>
 </html>

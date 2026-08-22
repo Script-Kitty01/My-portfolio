@@ -36,6 +36,13 @@
     scroll-behavior: smooth;
     letter-spacing: 0.02em;
     color: hsl(var(--foreground));
+    cursor: none;
+  }
+
+  /* Restore default cursor on interactive elements for accessibility */
+  a, button, [role="button"], input, select, textarea,
+  [tabindex]:not([tabindex="-1"]), .clickable, [data-clickable] {
+    cursor: none;
   }
 
   h1,
